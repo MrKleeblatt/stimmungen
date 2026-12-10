@@ -8,12 +8,11 @@ on:
 
 jobs:
   build:
-    # Label des Runners für dieses Repo
-    runs-on: stimmungen
-    env:
-      NIX_CONFIG: experimental-features = nix-command flakes
+    # die Runner von GitHub (kleetech: `runner.provider = "github"`)
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
       # jeder Merge ist ein Release, also muss die Version höher sein als der letzte Tag
       - run: nix develop --command just release-check
       - run: nix develop --command just ci
