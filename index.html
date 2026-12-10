@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Historische Stimmungen hören</title>
-<meta name="claude:search" content="Interaktive Website zum Anhören historischer Stimmungen: gleichstufig, pythagoreisch, mitteltönig (auch mit geteilten Obertasten), Werckmeister III, Kirnberger III, Vallotti, Young II und rein. Jede Stimmung hat eine eigene Seite mit klickbarem Quintenzirkel und Klaviatur, die Akkorde, Kadenzen, Tonleitern und Einzeltöne mit Klavierklang spielen, und einem Diagramm der Abweichung von der gleichstufigen Stimmung in Cent.">
+<meta name="claude:search" content="Interaktive Website zum Anhören historischer Stimmungen: gleichstufig, pythagoreisch, mitteltönig (auch mit geteilten Obertasten), Werckmeister III, Kirnberger III, Vallotti, Young II, Neidhardt I und rein. Eine Vergleichsseite spielt eine im Quintenzirkel gewählte Tonart nacheinander in allen Stimmungen. Jede Stimmung hat eine eigene Seite mit Quintenzirkel, Klaviatur, Klavierklang und einem Diagramm der Abweichung von der gleichstufigen Stimmung in Cent, mit Quellenangaben.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +15,7 @@
    TYPE Literata display + Source Sans 3 text
    LAYOUT laptop: wheel left, controls and readout right; phone: title, wheel, controls stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9e6e1);--mute:light-dark(#545b68,#a2a8b3);--rule:light-dark(#dde0e5,#2b303a);--panel:light-dark(#f3f5f8,#171b23);--band:light-dark(#0b2f57,#0a1a2e);--blue:light-dark(#0b4f8a,#7fb2e5);--red:light-dark(#c1121f,#ff7a7a);
---s-pythagoreisch:light-dark(#9a6b00,#e0b040);--s-mitteltoenig:light-dark(#0b4f8a,#7fb2e5);--s-mitteltoenig-geteilt:light-dark(#c2185b,#f48fb1);--s-werckmeister:light-dark(#c1121f,#ff7a7a);--s-kirnberger:light-dark(#11806f,#4fd1b8);--s-vallotti:light-dark(#7a3fa0,#c79bf0);--s-young:light-dark(#d2601a,#ffa560);--s-rein:light-dark(#6b7684,#aab4c0);--s-gleichstufig:var(--ink)}
+--s-pythagoreisch:light-dark(#9a6b00,#e0b040);--s-mitteltoenig:light-dark(#0b4f8a,#7fb2e5);--s-mitteltoenig-geteilt:light-dark(#c2185b,#f48fb1);--s-rein:light-dark(#6b7684,#aab4c0);--s-young:light-dark(#d2601a,#ffa560);--s-neidhardt:light-dark(#6d4c2f,#d2a679);--s-werckmeister:light-dark(#c1121f,#ff7a7a);--s-kirnberger:light-dark(#11806f,#4fd1b8);--s-vallotti:light-dark(#7a3fa0,#c79bf0);--s-gleichstufig:var(--ink)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,6 +32,8 @@ p{margin:0 0 12px;max-width:68ch}
 .top{background:var(--band);color:#fff;padding-block:12px;position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;gap:18px;align-items:center}
 .brand{font:650 19px Literata,Georgia,serif;text-decoration:none;white-space:nowrap}
+.top nav{flex:1 1 auto;min-width:0}
+.brand{flex:none}
 .scroll{overflow-x:auto;display:flex;gap:4px;scrollbar-width:thin}
 .scroll a{flex:none;text-decoration:none;padding:8px 11px;border-radius:6px;color:#dfe8f3;font-size:15px}
 .scroll a:hover{background:#ffffff1c}
@@ -112,6 +114,18 @@ select{min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radi
 .kb .sp strong{font-size:14px}
 .kb .sp button+button{border-radius:0 0 8px 8px}
 .kb .sp .rear{background:#454d5e;border-color:#454d5e}
+.cmp{display:grid;gap:4px}
+.cr{display:grid;grid-template-columns:44px minmax(7em,11em) minmax(0,1fr) auto minmax(7.5em,auto);gap:10px;align-items:center;padding:4px 8px;border-radius:8px}
+.cr.on{background:var(--panel);outline:2px solid var(--ink)}
+.cr a{text-decoration:none;font-weight:600}
+.cr a:hover{text-decoration:underline}
+.pl{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.pl:hover{border-color:var(--blue)}
+.track{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:7px}
+.cr .num{text-align:right}
+.cr .fi{color:var(--mute);font-size:14px}
+@media(max-width:600px){.cr{grid-template-columns:44px minmax(0,1fr) auto}.cr .track{grid-column:2/4;grid-row:2}.cr .fi{grid-column:2/4;text-align:left}}
 .src ul{margin:0 0 10px;padding-left:20px;max-width:900px}
 .src li{margin-bottom:4px}
 .kb .on{outline:3px solid var(--red);outline-offset:-3px}
@@ -160,9 +174,12 @@ tips:['C-Dur hat eine vollkommen reine Terz, G-Dur und F-Dur fast.','Die Quinten
 {id:'vallotti',name:'Vallotti',who:'Francesco Antonio Vallotti, Organist in Padua, veröffentlicht 1779',src:[['Vallotti temperament',E+'Vallotti_temperament','F–C … E–H um ⅙ pythagoreisches Komma; System bis 1728 entwickelt, 1779 veröffentlicht; Zuschreibung der heutigen Fassung'],['Francesco Antonio Vallotti',E+'Francesco_Antonio_Vallotti','ab 1722 Organist an Sant’Antonio in Padua']],f:[0,0,q(6),q(6),q(6),q(6),q(6),q(6),0,0,0],
 text:'Die sechs Quinten F–C–G–D–A–E–H sind um je ⅙ pythagoreisches Komma (3,9 Cent) verkleinert, die sechs übrigen sind rein. Das ergibt eine sehr ausgeglichene, symmetrische Mulde: In F-, C- und G-Dur sind die Terzen am reinsten, nach außen werden sie gleichmäßig schärfer. Vallotti hatte sein System nach eigener Angabe bis 1728 entwickelt, veröffentlicht 1779. Die heute übliche Fassung mit dem pythagoreischen Komma wird ihm allerdings oft fälschlich zugeschrieben; sein Original verwendete das syntonische Komma.',
 tips:['Spielen Sie den Quintenzirkel einmal rundherum: Die Farben ändern sich gleichmäßig.','C-Dur klingt deutlich ruhiger als gleichstufig, Fis-Dur deutlich schärfer.','Kein Wolf: Auch die entferntesten Tonarten bleiben brauchbar.']},
-{id:'young',name:'Young II',who:'Thomas Young, Brief vom 9. Juli 1799',src:[['Young temperament',E+'Young_temperament','Brief an die Royal Society vom 9. 7. 1799; C–G … H–Fis um ⅙ pythagoreisches Komma; um eine Quinte verschobener Vallotti']],f:[0,0,0,q(6),q(6),q(6),q(6),q(6),q(6),0,0],
-text:'Die sechs Quinten C–G–D–A–E–H–Fis sind um je ⅙ pythagoreisches Komma verkleinert, die übrigen sind rein. Das ist Vallottis Prinzip, um eine Quinte verschoben: Die reinsten Terzen liegen bei C-, G- und D-Dur, die schärfsten bei Fis-, Des- und As-Dur.',
-tips:['Vergleichen Sie F-Dur hier und bei Vallotti.','D-Dur ist hier besonders ruhig.','Des-Dur hat die pythagoreische Terz von 408 Cent.']},
+{id:'young',name:'Young II',who:'Thomas Young, Brief vom 9. Juli 1799',src:[['Young temperament',E+'Young_temperament','Brief an die Royal Society vom 9. 7. 1799; C–G … H–Fis um ⅙ pythagoreisches Komma; um eine Quinte verschobener Vallotti; keine Stimmanweisungen']],f:[0,0,0,q(6),q(6),q(6),q(6),q(6),q(6),0,0],
+text:'Die sechs Quinten C–G–D–A–E–H–Fis sind um je ⅙ pythagoreisches Komma verkleinert, die übrigen sind rein. Das ist Vallottis Prinzip, um eine Quinte verschoben: Die reinsten Terzen liegen bei C-, G- und D-Dur, die schärfsten bei Fis-, Des- und As-Dur. Praktische Stimmanweisungen gab Young nicht, und seine Vorschläge gingen nicht in die gängige Stimmliteratur ein.',
+tips:['Vergleichen Sie F-Dur hier und bei <a href="#vallotti">Vallotti</a>.','D-Dur ist hier besonders ruhig.','Des-Dur hat die pythagoreische Terz von 408 Cent.']},
+{id:'neidhardt',name:'Neidhardt I',who:'Johann Georg Neidhardt, Königsberg 1724',f:[q(12),0,0,q(6),q(6),q(6),q(6),q(12),q(12),0,0],src:[['Johann Georg Neidhardt',W+'Johann_Georg_Neidhardt','Organist, ab 1720 Hofkapellmeister in Königsberg; Sectio canonis harmonici 1724; Temperaturen „für das Dorf“, „für eine kleine Stadt“, „für eine große Stadt“; gleichstufig für die Hofmusik; Orgeln des späten 20. Jh. nach seinen Prinzipien'],['Scala-Archiv der Stiftung Huygens-Fokker, Datei neidhardt1.scl','https://www.huygens-fokker.org/docs/scales.zip','Tonhöhen von „Neidhardt I temperament (1724)“, daraus die Quinten'],['Stemmingen van orgels in Nederland','https://www.huygens-fokker.org/docs/orgeltemp.html','„Neidhardt I“ auf 24, Neidhardt insgesamt auf 77 von 386 ungleichstufig gestimmten Orgeln (eigene Zählung)']],
+text:'Neidhardt war Organist und ab 1720 Hofkapellmeister in Königsberg. Er schlug abgestufte Temperaturen vor, „für das Dorf“, „für eine kleine Stadt“ und „für eine große Stadt“; für die Hofmusik verlangte er die gleichstufige Stimmung. Hier die Fassung „Neidhardt I“ von 1724 nach dem Scala-Archiv: Die vier Quinten C–G–D–A–E sind um je ⅙ pythagoreisches Komma verkleinert, E–H, H–Fis, Gis–Es und Es–B um je 1/12, die übrigen vier sind rein. Auf niederländischen Orgeln ist Neidhardt nach Werckmeister III die häufigste ungleichstufige Stimmung.',
+tips:['C-Dur hat die reinste Terz (392 Cent), F- und D-Dur folgen.','Keine Terz ist pythagoreisch scharf: Die schärfsten, von E- bis As-Dur, liegen bei 404 Cent.','Vergleichen Sie mit <a href="#werckmeister">Werckmeister III</a>, der häufigsten Stimmung in derselben Orgelliste.']},
 {id:'rein',name:'Rein (auf C)',who:'natürliche Stimmung, 5-Limit',src:[['Reine Stimmung',W+'Reine_Stimmung','Quinte D–A 40/27 ≈ 680 Cent, ein syntonisches Komma zu eng; Rolle bei A-cappella-Chören und Streichquartetten']],r:[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,16/9,15/8],
 text:'Alle Töne sind aus Verhältnissen kleiner Zahlen gebildet. C-, F- und G-Dur klingen dadurch vollkommen rein, ohne jede Schwebung. Schon die Quinte D–A ist aber um ein syntonisches Komma (21,5 Cent) zu klein, und d-Moll klingt verstimmt. Mit zwölf festen Tönen gelingen deshalb nur wenige Tonarten rein. Für A-cappella-Chöre und Streichquartette, die jeden Ton anpassen können, spielt reine Stimmung dagegen eine wichtige Rolle.',
 tips:['C-Dur als Akkord: völlig ruhig, so klingt ein reiner Dreiklang.','Danach d-Moll: Die Quinte D–A ist ein Wolf.','Die Kadenz in C-Dur klingt makellos, in D-Dur nicht mehr.']}
@@ -215,7 +232,7 @@ const voice=(f,t0,d,amp)=>{
   const h=AC.createBufferSource(),bp=AC.createBiquadFilter(),hg=AC.createGain();h.buffer=noise;bp.type='bandpass';bp.frequency.value=Math.min(f*5,6000);bp.Q.value=1.2;hg.gain.value=amp*.5;
   h.connect(bp);bp.connect(hg);hg.connect(master);h.start(t0);live.push(h)};
 const freq=(t,x)=>S.a*2**(-9/12)*2**((1200*Math.floor(x.n/12)+P(t,x.k))/1200);
-const stop=()=>{live.forEach(o=>{try{o.stop()}catch(e){}});live=[];timers.forEach(clearTimeout);timers=[];status('')};
+const stop=()=>{live.forEach(o=>{try{o.stop()}catch(e){}});live=[];timers.forEach(clearTimeout);timers=[];status('');document.querySelectorAll('.cr.on').forEach(r=>r.classList.remove('on'))};
 const SEMK=[{0:0,2:2,4:4,5:-1,7:1,9:3,11:5},{0:0,2:2,3:-3,5:-1,7:1,8:-4,11:5}];
 const pattern=(t,pc,mi)=>{
   const n=pc<=5?pc:pc-12,t3=mi?3:4,six=mi?8:9,r=fit(t,rootK(pc,mi)),N=a=>a.map(s=>({n:n+s,k:r+SEMK[mi?1:0][mod(s,12)]}));
@@ -278,16 +295,16 @@ function wheel(box,t){
     CIRC.forEach((pc,i)=>{
       const a0=(i*30-105)*Math.PI/180,a1=a0+Math.PI/6,am=a0+Math.PI/12;
       for(const[mi,r,r0,r1]of[[false,pc,.6,1],[true,(pc+9)%12,.3,.58]]){
-        const d=third(t,r,mi),on=S.sel.pc===r&&S.sel.mi===mi,lr=R*(r0+r1)/2,lx=cx+lr*Math.cos(am),ly=cy+lr*Math.sin(am),ink=heatInk(d);
+        const d=t?third(t,r,mi):0,on=S.sel.pc===r&&S.sel.mi===mi,lr=R*(r0+r1)/2,lx=cx+lr*Math.cos(am),ly=cy+lr*Math.sin(am),ink=t?heatInk(d):on?'var(--bg)':'var(--ink)',fill=t?heat(d):on?'var(--ink)':mi?'color-mix(in srgb,var(--panel),var(--ink) 9%)':'var(--panel)';
         const nm=mi?MIN[r]:(r===6?'Fis':MAJ[r]),fs=mi?Math.max(13,Math.min(18,R*.075)):Math.max(15,Math.min(26,R*.1));
-        g+=`<path d="${arc(cx,cy,R*r0,R*r1,a0,a1)}" fill="${heat(d)}" data-pc=${r} data-mi=${mi?1:0} class="${on?'on':''}"><title>${mi?MIN[r]+'-Moll':MAJ[r]+'-Dur'}: ${mi?'kleine':'große'} Terz ${sg(d)} ct zu rein${wolf(t,r,mi)?', Wolfsquinte':''}</title></path>`;
-        if(wolf(t,r,mi))g+=`<path d="${arc(cx,cy,R*r0,R*r1,a0,a1)}" fill="url(#hatch)" style="pointer-events:none" />`;
-        g+=`<text x=${lx.toFixed(1)} y=${(ly+(big||!mi?-2:fs*.35)).toFixed(1)} text-anchor=middle fill="${ink}" font-size=${fs.toFixed(0)} font-weight=600 font-family="Literata,Georgia,serif">${nm}</text>`;
-        if(big||!mi)g+=`<text x=${lx.toFixed(1)} y=${(ly+fs*.85).toFixed(1)} text-anchor=middle fill="${ink}" font-size=13 opacity=.9>${sg(d)}</text>`}});
+        g+=`<path d="${arc(cx,cy,R*r0,R*r1,a0,a1)}" fill="${fill}" data-pc=${r} data-mi=${mi?1:0} class="${on?'on':''}"><title>${mi?MIN[r]+'-Moll':MAJ[r]+'-Dur'}${t?`: ${mi?'kleine':'große'} Terz ${sg(d)} ct zu rein${wolf(t,r,mi)?', Wolfsquinte':''}`:''}</title></path>`;
+        if(t&&wolf(t,r,mi))g+=`<path d="${arc(cx,cy,R*r0,R*r1,a0,a1)}" fill="url(#hatch)" style="pointer-events:none" />`;
+        g+=`<text x=${lx.toFixed(1)} y=${(ly+(t&&(big||!mi)?-2:fs*.35)).toFixed(1)} text-anchor=middle fill="${ink}" font-size=${fs.toFixed(0)} font-weight=600 font-family="Literata,Georgia,serif">${nm}</text>`;
+        if(t&&(big||!mi))g+=`<text x=${lx.toFixed(1)} y=${(ly+fs*.85).toFixed(1)} text-anchor=middle fill="${ink}" font-size=13 opacity=.9>${sg(d)}</text>`}});
     const sel=S.sel,nm=sel.mi?MIN[sel.pc]+'-Moll':MAJ[sel.pc]+'-Dur';
     g+=`<circle cx=${cx} cy=${cy} r=${R*.28} fill="var(--panel)" /><text x=${cx} y=${cy+6} text-anchor=middle font-size=${Math.max(16,Math.min(28,R*.1)).toFixed(0)} font-weight=650 font-family="Literata,Georgia,serif" fill="var(--ink)">${nm}</text>`;
     s.innerHTML=g};
-  s.onclick=e=>{const p=e.target.closest('[data-pc]');if(p)playKey(t,+p.dataset.pc,p.dataset.mi==='1')};
+  s.onclick=e=>{const p=e.target.closest('[data-pc]');if(!p)return;if(t)playKey(t,+p.dataset.pc,p.dataset.mi==='1');else{S.sel={pc:+p.dataset.pc,mi:p.dataset.mi==='1'};cmpUpd();redraw.forEach(f=>f());playAll()}};
   watch(s,draw)}
 function readout(t){
   const e=document.getElementById('ro');if(!e)return;const{pc,mi}=S.sel,nm=mi?MIN[pc]+'-Moll':MAJ[pc]+'-Dur';
@@ -302,7 +319,7 @@ function playNote(t,k){k=fit(t,k);mark(k);perform(t,[{t:0,d:1.8,n:[{n:mod(7*k,12
 const GSRC=[['https://www.koelnklavier.de/quellen/tonarten/dur.html','Schubart, Ideen zu einer Ästhetik der Tonkunst (entstanden 1784/85, gedruckt Wien 1806), Dur-Tonarten, Transkription KölnKlavier'],['https://www.koelnklavier.de/quellen/tonarten/moll.html','dasselbe, Moll-Tonarten'],['https://de.wikipedia.org/wiki/Tonartencharakter','Wikipedia: Tonartencharakter – Entstehungs- und Druckjahr von Schubarts Text'],['https://en.wikipedia.org/wiki/Syntonic_comma','Wikipedia: Syntonic comma – 81:80 ≈ 21,51 Cent'],['https://en.wikipedia.org/wiki/Pythagorean_comma','Wikipedia: Pythagorean comma – ≈ 23,46 Cent'],['https://en.wikipedia.org/wiki/Schisma','Wikipedia: Schisma – pythagoreisches minus syntonisches Komma ≈ 1,95 Cent'],['https://en.wikipedia.org/wiki/Concert_pitch','Wikipedia: Concert pitch – a′ = 415 Hz in Barockensembles, Chorton 460–470 Hz']].map(([u,n])=>`<li><a href="${u}">${n}</a></li>`).join('');
 const hz=(t,k)=>freq(t,{n:mod(7*k,12),k}).toFixed(1).replace('.',',')+' Hz';
 const app=document.getElementById('app'),nav=document.getElementById('nav');
-nav.innerHTML=T.map(t=>`<a href="#${t.id}">${t.nav||t.name}</a>`).join('');
+nav.innerHTML='<a href="#vergleich">Tonart vergleichen</a>'+T.map(t=>`<a href="#${t.id}">${t.nav||t.name}</a>`).join('');
 const legend=`<div class=legend><div class=bar></div><div class=lab><span style="left:0">rein<br>„weich“</span><span style="left:38%">gleich&shy;stufig</span><span style="left:60%">pythag.</span><span style="left:100%">Wolf<br>„hart“</span></div></div>`;
 function page(t){
   const ks=keysOf(t),btn=(k,cl)=>`<button class="${cl}" data-k=${k} title="${kn(k)}: ${hz(t,k)}, ${sg(devK(t,k))} ct gegenüber gleichstufig"><strong>${kn(k)}</strong><span class=num hz>${hz(t,k)}</span></button>`;
@@ -318,23 +335,50 @@ function page(t){
   ${t===ET?'':'<label class=chk><input type=checkbox id=cmp> Danach gleichstufig zum Vergleich spielen</label>'}
   <div><h3 style="margin-bottom:6px">Worauf achten?</h3><ul class=tips>${t.tips.map(x=>'<li>'+x+'</li>').join('')}</ul></div></div></div></section>
   ${chartSec(t.id,'Abweichung von der gleichstufigen Stimmung')}
-  <section class="band src"><div class=wrap><h2>Quellen</h2><ul>${t.src.map(([n,u,w])=>`<li><a href="${u}">Wikipedia: ${n}</a> – ${w}</li>`).join('')}${GSRC}</ul><p class=note>Alle Links abgerufen am 10. 12. 2026. Cent-Werte, die dort nicht genannt sind, sind aus den angegebenen Quinten berechnet.</p></div></section>`}
+  <section class="band src"><div class=wrap><h2>Quellen</h2><ul>${t.src.map(([n,u,w])=>`<li><a href="${u}">${u.includes('wikipedia.org')?'Wikipedia: ':''}${n}</a> – ${w}</li>`).join('')}${GSRC}</ul><p class=note>Alle Links abgerufen am 10. 12. 2026. Cent-Werte, die dort nicht genannt sind, sind aus den angegebenen Quinten berechnet.</p></div></section>`}
+const CMPID='vergleich';
+function cmpPage(){
+  return`<section class="hero band"><div class=wrap><div><h1>Eine Tonart, alle Stimmungen</h1></div><p class=lede>Wählen Sie eine Tonart im Quintenzirkel, außen Dur, innen Moll. Sie erklingt nacheinander in jeder Stimmung, von oben nach unten. Mit dem Knopf vor einer Zeile hören Sie eine einzelne Stimmung.</p></div></section>
+  <section class="band play"><div class=wrap><div class=left><div class="fig wheel" id=wh><svg role=img aria-label="Quintenzirkel: Tonart wählen"></svg></div></div>
+  <div class=panel><div class=ctls><div class=ctl><span>Was spielen?</span><div class=seg data-k=pat role=group><button data-v=akkord>Akkord</button><button data-v=kadenz>Kadenz I–IV–V–I</button><button data-v=leiter>Tonleiter</button></div></div>
+  <div class=ctl><label for=pitch>Stimmton a′</label><select id=pitch><option value=440>440 Hz, heute</option><option value=415>415 Hz, Barock</option><option value=466>466 Hz, Chorton (etwa 460–470)</option></select></div></div>
+  <div class=ctls><button class=stop id=all>Alle nacheinander</button><button class=stop id=stop>Stopp</button></div>
+  <div><h2 id=ckey style="margin-bottom:4px"></h2><p class=note id=chd style="margin:0"></p></div>
+  <div class=cmp id=cmp></div>${legend}<p class=sch id=csch></p></div></div></section>
+  <section class="band src"><div class=wrap><h2>Quellen</h2><p class=note>Die Werte sind aus den Quinten der einzelnen Stimmungen berechnet. Deren Belege stehen auf der jeweiligen Seite.</p><ul>${GSRC}</ul></div></section>`}
+const playSvg='<svg viewBox="0 0 16 16" width=16 height=16 aria-hidden=true><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
+function cmpUpd(){
+  const{pc,mi}=S.sel,nm=mi?MIN[pc]+'-Moll':MAJ[pc]+'-Dur',k=rootK(pc,mi),pure=mi?m3:M3;
+  document.getElementById('ckey').textContent=nm;
+  document.getElementById('chd').textContent=`${mi?'Kleine':'Große'} Terz und Quinte des Dreiklangs. Balken: Abstand der Terz von der reinen Terz (${cc(pure)} ct).`;
+  document.getElementById('cmp').innerHTML=T.map(t=>{const th=ivK(t,k,mi?-3:4),d=th-pure,fi=ivK(t,k,1),w=wolf(t,pc,mi);
+    return`<div class=cr data-id=${t.id}><button class=pl data-t=${t.id} aria-label="${nm} in ${t.nav||t.name} anhören">${playSvg}</button><a href="#${t.id}">${t.nav||t.name}</a><div class=track title="${sg(d)} ct zu rein"><i style="width:${(Math.min(Math.abs(d),36)/36*100).toFixed(1)}%;background:${heat(d)}"></i></div><span class=num>${sg(d)} ct</span><span class="num fi">Quinte ${cc(fi)}${w?' <b>Wolf</b>':''}</span></div>`}).join('');
+  document.getElementById('csch').textContent=SCHUBART[nm]?nm+' bei Schubart (1784/85): „'+SCHUBART[nm]+'“':''}
+function hl(id){document.querySelectorAll('.cr').forEach(r=>r.classList.toggle('on',r.dataset.id===id))}
+function playAll(list=T){
+  stop();const ev=pattern(ET,S.sel.pc,S.sel.mi),a=ac(),len=ev.reduce((m,e)=>Math.max(m,e.t+e.d),0),gap=.7;let t0=a.currentTime+.06;
+  list.forEach((t,i)=>{sched(pattern(t,S.sel.pc,S.sel.mi),t,t0+i*(len+gap));timers.push(setTimeout(()=>hl(t.id),i*(len+gap)*1000))});
+  timers.push(setTimeout(()=>hl(null),(list.length*(len+gap))*1000))}
 function syncSeg(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.k]===b.dataset.v)));
   const p=document.getElementById('pitch');if(p)p.value=S.a;const c=document.getElementById('cmp');if(c)c.checked=S.cmp;const vn=document.getElementById('vn');if(vn&&cur)vn.textContent=viewNote[S.view]+' Schwarz: gleichstufig. Eine Spalte spielt die Tonart; weitere Stimmungen zum Vergleich einblenden:'}
 let cur=null;
 function route(){
   stop();obs.forEach(o=>o.disconnect());obs=[];redraw=[];
-  const id=location.hash.slice(1),t=T.find(x=>x.id===id)||ET;cur=t;
-  nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+t.id));
+  const id=location.hash.slice(1),isC=id===CMPID,t=isC?null:T.find(x=>x.id===id)||ET;cur=t;
+  nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(isC?CMPID:t.id)));
   nav.querySelectorAll('a[aria-current]').forEach(a=>{a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})});
-  S.show=new Set();app.innerHTML=page(t);S.sel={pc:0,mi:false};readout(t);wheel(document.getElementById('wh'),t);chart(document.getElementById('ch'),t.id);
-  document.title=(t.nav||t.name)+' · Historische Stimmungen hören';syncSeg();window.scrollTo(0,0)}
+  S.show=new Set();S.sel={pc:0,mi:false};
+  if(isC){app.innerHTML=cmpPage();wheel(document.getElementById('wh'),null);cmpUpd()}
+  else{app.innerHTML=page(t);readout(t);wheel(document.getElementById('wh'),t);chart(document.getElementById('ch'),t.id)}
+  document.title=(isC?'Tonart vergleichen':t.nav||t.name)+' · Historische Stimmungen hören';syncSeg();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
   const b=e.target.closest('.seg button');
   if(b){const k=b.closest('.seg').dataset.k;S[k]=b.dataset.v;save();syncSeg();if(k==='view')redraw.forEach(f=>f());return}
   const c=e.target.closest('.chip');
   if(c){const id=c.dataset.id;S.show.has(id)?S.show.delete(id):S.show.add(id);c.setAttribute('aria-pressed',S.show.has(id));redraw.forEach(f=>f());return}
-  if(e.target.closest('#stop')){stop();mark(null);return}
+  if(e.target.closest('#stop')){stop();mark(null);hl(null);return}
+  if(e.target.closest('#all')){playAll();return}
+  const pl=e.target.closest('.pl');if(pl){playAll([T.find(x=>x.id===pl.dataset.t)]);return}
   const k=e.target.closest('.kb button');if(k&&cur)playNote(cur,+k.dataset.k)});
 document.addEventListener('change',e=>{
   if(e.target.id==='cmp'){S.cmp=e.target.checked;save()}

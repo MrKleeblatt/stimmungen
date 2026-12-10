@@ -1,0 +1,43 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796799557,
+        "narHash": "sha256-rrW2cA6jM5VYd2NOOsqf+MhcY+SbEPWKqzGN5HQ7pIY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1a679097240bd2402722c2ee3340320ee9b770c5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "project": {
+      "locked": {
+        "lastModified": 1796924004,
+        "narHash": "sha256-ejBFdXlwQ1lngV0mmmhqp6RqzmNKvKq15qm181tNrNU=",
+        "ref": "refs/heads/master",
+        "rev": "fce69ba9305d6ebe1c236d6074776a2341eec7cb",
+        "revCount": 15,
+        "type": "git",
+        "url": "https://codeberg.org/MrKleeblatt/project-flake"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/MrKleeblatt/project-flake"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "project": "project"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
