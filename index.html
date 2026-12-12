@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Historische Stimmungen hören</title>
+<meta name="description" content="Historische Stimmungen zum Anhören: gleichstufig, pythagoreisch, mitteltönig, Werckmeister III, Kirnberger III, Vallotti, Young II, Neidhardt I und rein. Mit Quintenzirkel, Klaviatur und Diagramm in Cent, direkt im Browser.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b2f57">
+<link rel="canonical" href="https://stimmungen.kleete.ch/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Historische Stimmungen hören">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://stimmungen.kleete.ch/">
+<meta property="og:title" content="Historische Stimmungen hören">
+<meta property="og:description" content="Historische Stimmungen zum Anhören: gleichstufig, pythagoreisch, mitteltönig, Werckmeister III, Kirnberger III, Vallotti, Young II, Neidhardt I und rein. Mit Quintenzirkel, Klaviatur und Diagramm in Cent, direkt im Browser.">
+<meta property="og:image" content="https://stimmungen.kleete.ch/vorschau.png">
+<meta property="og:image:secure_url" content="https://stimmungen.kleete.ch/vorschau.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quintenzirkel in Werckmeister III: jede Tonart gefärbt danach, wie rein ihre Terz ist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Historische Stimmungen hören">
+<meta name="twitter:description" content="Historische Stimmungen zum Anhören: gleichstufig, pythagoreisch, mitteltönig, Werckmeister III, Kirnberger III, Vallotti, Young II, Neidhardt I und rein. Mit Quintenzirkel, Klaviatur und Diagramm in Cent, direkt im Browser.">
+<meta name="twitter:image" content="https://stimmungen.kleete.ch/vorschau.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Historische Stimmungen hören","url":"https://stimmungen.kleete.ch/","description":"Historische Stimmungen zum Anhören: gleichstufig, pythagoreisch, mitteltönig, Werckmeister III, Kirnberger III, Vallotti, Young II, Neidhardt I und rein. Mit Quintenzirkel, Klaviatur und Diagramm in Cent, direkt im Browser.","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Browser","isAccessibleForFree":true,"image":"https://stimmungen.kleete.ch/vorschau.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <meta name="claude:search" content="Interaktive Website zum Anhören historischer Stimmungen: gleichstufig, pythagoreisch, mitteltönig (auch mit geteilten Obertasten), Werckmeister III, Kirnberger III, Vallotti, Young II, Neidhardt I und rein. Eine Vergleichsseite spielt eine im Quintenzirkel gewählte Tonart nacheinander in allen Stimmungen. Jede Stimmung hat eine eigene Seite mit Quintenzirkel, Klaviatur, Klavierklang und einem Diagramm der Abweichung von der gleichstufigen Stimmung in Cent, mit Quellenangaben.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -138,7 +160,20 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 </head>
 <body>
 <header class="top band"><div class="wrap"><a class="brand" href="#gleichstufig">Stimmungen hören</a><nav class="scroll" id="nav" aria-label="Stimmungen"></nav></div></header>
-<main id="app"><section class="hero band"><div class="wrap"><h1>Historische Stimmungen hören</h1></div></section></main>
+<main id="app"><section class="hero band"><div class="wrap"><div><h1>Historische Stimmungen hören</h1></div><p class="lede">Wie klang Musik vor der gleichstufigen Stimmung? Hören Sie jede Tonart in historischen Stimmungen, im Quintenzirkel zum Anklicken, mit Klaviatur und einem Diagramm der Abweichung in Cent.</p></div></section>
+<section class="band"><div class="wrap"><h2>Stimmungen</h2><ul>
+<li><a href="#vergleich">Tonart vergleichen: eine Tonart in allen Stimmungen</a></li>
+<li><a href="#gleichstufig">Gleichstufig</a></li>
+<li><a href="#pythagoreisch">Pythagoreisch</a></li>
+<li><a href="#mitteltoenig">Mitteltönig (¼-Komma)</a></li>
+<li><a href="#mitteltoenig-geteilt">Mitteltönig mit geteilten Obertasten</a></li>
+<li><a href="#werckmeister">Werckmeister III</a></li>
+<li><a href="#kirnberger">Kirnberger III</a></li>
+<li><a href="#vallotti">Vallotti</a></li>
+<li><a href="#young">Young II</a></li>
+<li><a href="#neidhardt">Neidhardt I</a></li>
+<li><a href="#rein">Rein</a></li>
+</ul><noscript><p>Die Seite erzeugt Bild und Klang im Browser und braucht dafür JavaScript.</p></noscript></div></section></main>
 <footer class="band"><div class="wrap"><p>Berechnet aus den Standarddefinitionen der Stimmungen, mit C als Bezug (0 Cent). Pythagoreisch und mitteltönig mit einer Tastatur von Es bis Gis, mit geteilten Obertasten von As bis Dis. Der Klang wird im Browser erzeugt (Web Audio), am besten mit Kopfhörern hören.</p></div></footer>
 <script>
 {
