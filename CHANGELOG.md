@@ -1,5 +1,35 @@
 # Änderungen
 
+## 1.2.0
+
+- neue Seite „Obertöne“: woher reine Akkorde kommen, mit der Obertonreihe auf C
+  (16 Teiltöne zum Anhören, Tonhöhenleiter), Markierung, wo
+  jedes reine Intervall in der Reihe steht, und welche Teiltöne als Ton der
+  C-Dur-Tonleiter unsauber wären (7, 11, 13, 14); Beispiele: Quinte,
+  Durdreiklang, Dur in weiter Lage, Signalhorn, Alphorn-Fa, Naturseptakkord,
+  Molldreiklang
+- jede Stimmung: Abschnitt „Tonleiter und Obertonreihe“, jede Stufe der gewählten
+  Tonart gegen ihr reines Verhältnis (9:8, 5:4, 4:3, 3:2, 5:3, 15:8; Moll 6:5,
+  8:5) in Cent, mit Grundton und Stufe zum Anhören, Tonleiter hier und rein;
+  im Infokasten die mittlere Abweichung der Tonleiter
+- Vergleich: Rubrik „Tonleiter in allen Stimmungen“, jede Stufe der gewählten
+  Tonart in jeder Stimmung gegen das reine Verhältnis, mit Mittelwert und
+  Tonleiter zum Anhören
+- Obertöne: Tabelle, welches Verhältnis hier als welches Intervall gilt (von der
+  kleinen Sekunde 16:15 bis zur Oktave 2:1), mit seiner Stelle in der
+  Obertonreihe und Hörbeispiel
+- alle neuen Hörbeispiele mit dem Klavierklang
+- Obertöne: Intervalle nach Sauberkeit sortiert; Animationen statt Erklärtext
+  (schwingende Saite mit den klingenden Teiltönen, Wellenbild jedes Intervalls
+  mit der Stelle, an der sich das Muster wiederholt); Texte gekürzt
+- Obertöne: Abschnitt „Klang aufbauen“ mit einem Regler je Teilton und
+  Voreinstellungen (Grundton, Sägezahn, Rechteck, Dreiklang, alle gleich); alle
+  Teiltöne klingen gleichzeitig als Dauerton, mit Wellenbild und Saite
+- Vergleich: Terz und Quinte jeweils mit Balken für den Abstand zum reinen
+  Intervall
+- Navigation neu: die Stimmungen in einem gegliederten Menü links, daneben
+  Vergleich und Obertöne; auf dem Handy über die ganze Breite
+
 ## 1.1.0
 
 - Suchmaschinen und Link-Vorschau: Beschreibung, Open-Graph- und Twitter-Angaben
