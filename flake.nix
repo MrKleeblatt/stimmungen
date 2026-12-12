@@ -15,7 +15,7 @@
     project.lib.mkApp {
       inherit self nixpkgs;
       # Versionsnummer im Format <major>.<minor>.<patch>; einzige Stelle, die Tags heißen v<version>
-      version = "1.1.0";
+      version = "1.2.0";
 
       name = "stimmungen";
       title = "Historische Stimmungen hören";
