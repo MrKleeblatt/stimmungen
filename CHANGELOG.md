@@ -22,6 +22,16 @@
 - Ventile genauer: warum Kombinationen zu hoch sind (mit Rechnung für 1+3), wie
   sich Fehler von Naturton und Ventilen addieren, Aufschlüsselung im Griff-Feld
   und eine Tabelle der unsauberen Töne mit Ursache und Abhilfe
+- Trompete als Bauplan: links entsteht beim Scrollen eine Trompete Teil für
+  Teil (Lippen, Mundstück, Rohr, Schallbecher, Ventile, Züge, zum Vergleich die
+  Naturtrompete), das neue Teil hervorgehoben, noch fehlende Teile blass; die
+  Luft fließt sichtbar durch das Instrument, über die Züge gedrückter Ventile
+- jede Erklärung mit Bild: Bernoulli an einer Engstelle mit Steigrohren,
+  Mundstück im Schnitt, Echo eines Druckstoßes im geraden Rohr (Unterdruck am
+  offenen Ende, Grundton c/4L), Resonanzen des geraden Rohrs zum Anhören,
+  Schallbecher mit der Stelle, an der jede Welle umkehrt, Ventil im Schnitt
+  (oben und gedrückt), Balken „nötig“ gegen „vorhanden“ bei
+  Ventilkombinationen, 3. Zug zum Ausziehen mit Abweichung in Cent
 - alle Töne für die C-Trompete gerechnet und klingend benannt (Naturtöne c, c′,
   g′, c″ …), mit Hinweis auf die B-Trompete; Naturtrompete ebenfalls in C
 
