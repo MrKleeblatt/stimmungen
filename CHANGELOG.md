@@ -1,5 +1,21 @@
 # Änderungen
 
+## 1.3.0
+
+- neue Seite „Trompete“: wie der Ton entsteht, physikalisch erklärt
+  - Lippen als Ventil mit Animation eines Zyklus; Bernoulli-Effekt mit
+    v = √(2Δp/ρ), und warum er die Tonhöhe nicht bestimmt
+  - Eigenfrequenzen der Luftsäule: Laufzeit hin und zurück, Zylinder (nur
+    ungerade Resonanzen) gegen Trompete (fast vollständige Reihe), Rolle von
+    Schallbecher und Mundstück; Naturtöne der B-Trompete zum Anhören, mit
+    schwingender Druckverteilung im abgerollten Rohr
+  - Ventile als Rohrverlängerung: Ventile zum Drücken, Rohrlänge und Ton, Tabelle
+    aller Griffe auf den Naturtönen 2 bis 8 mit der Abweichung in Cent (1+3 und
+    1+2+3 zu hoch), Abhilfen mit Zügen und Kompensation
+  - Naturtrompete in D: Clarinregister mit den unsauberen Teiltönen 11, 13 und
+    14; wie ein Loch als ungefährer Druckknoten wirkt, am Beispiel g″ und h″,
+    mit und ohne Loch zum Anhören
+
 ## 1.2.0
 
 - neue Seite „Obertöne“: woher reine Akkorde kommen, mit der Obertonreihe auf C
