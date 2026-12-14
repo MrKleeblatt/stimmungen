@@ -7,14 +7,23 @@
     v = √(2Δp/ρ), und warum er die Tonhöhe nicht bestimmt
   - Eigenfrequenzen der Luftsäule: Laufzeit hin und zurück, Zylinder (nur
     ungerade Resonanzen) gegen Trompete (fast vollständige Reihe), Rolle von
-    Schallbecher und Mundstück; Naturtöne der B-Trompete zum Anhören, mit
+    Schallbecher und Mundstück; Naturtöne der C-Trompete zum Anhören, mit
     schwingender Druckverteilung im abgerollten Rohr
   - Ventile als Rohrverlängerung: Ventile zum Drücken, Rohrlänge und Ton, Tabelle
     aller Griffe auf den Naturtönen 2 bis 8 mit der Abweichung in Cent (1+3 und
     1+2+3 zu hoch), Abhilfen mit Zügen und Kompensation
-  - Naturtrompete in D: Clarinregister mit den unsauberen Teiltönen 11, 13 und
-    14; wie ein Loch als ungefährer Druckknoten wirkt, am Beispiel g″ und h″,
+  - Naturtrompete in C: Clarinregister mit den unsauberen Teiltönen 11, 13 und
+    14; wie ein Loch als ungefährer Druckknoten wirkt, am Beispiel f″ und a″,
     mit und ohne Loch zum Anhören
+- Eigenfrequenzen verständlicher: erst das gerade Rohr (nur ungerade
+  Resonanzen), dann was Becher und Mundstück daraus machen; die Abbildung zeigt
+  mit Pfeilen, welche Resonanz wohin wandert, unterste Resonanz und Pedalton
+  sind beschriftet
+- Ventile genauer: warum Kombinationen zu hoch sind (mit Rechnung für 1+3), wie
+  sich Fehler von Naturton und Ventilen addieren, Aufschlüsselung im Griff-Feld
+  und eine Tabelle der unsauberen Töne mit Ursache und Abhilfe
+- alle Töne für die C-Trompete gerechnet und klingend benannt (Naturtöne c, c′,
+  g′, c″ …), mit Hinweis auf die B-Trompete; Naturtrompete ebenfalls in C
 
 ## 1.2.0
 

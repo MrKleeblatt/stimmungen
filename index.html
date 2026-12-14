@@ -269,9 +269,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 /* Trompete */
 .anim.lips{height:230px;background:var(--panel);border-radius:10px}
 .anim.tube{height:150px}
-.res{min-height:0;height:190px}
+.res{min-height:0;height:220px}
 .res .ax{stroke:var(--mute)}.res .tick{fill:var(--mute);font-size:13px}.res .lab{fill:var(--ink);font-size:14px;font-weight:600}
-.res .cy{stroke:var(--mute);stroke-width:2}.res .tr{stroke:var(--blue);stroke-width:3}.res .tr.x{stroke-dasharray:4 4;stroke-width:2}
+.res .cy{stroke:var(--mute);stroke-width:2}.res .tr{stroke:var(--blue);stroke-width:3}.res .mv{stroke:var(--mute);stroke-width:1.2;opacity:.55}
 .res .nt{fill:var(--blue);font-size:12px}.res .nc{fill:var(--mute);font-size:12px}
 .tw2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .vv{display:flex;gap:10px;flex-wrap:wrap}
@@ -288,6 +288,11 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 .vt td.nm{text-align:left;font-weight:600;cursor:default;min-width:0}
 .vt td b{display:block;font-weight:600}
 .vt td.on{outline:3px solid var(--ink);outline-offset:-3px}
+.bt{border-collapse:collapse;font-size:15px;margin-top:6px}
+.bt th{font-weight:600;font-size:14px;color:var(--mute);text-align:left;padding:4px 10px 6px 0;white-space:nowrap}
+.bt td{padding:7px 10px 7px 0;border-top:1px solid var(--rule);vertical-align:top}
+.bt td.bd{text-align:center;border-radius:6px;padding:7px 8px;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.bt small{display:block;color:var(--mute);font-size:13px}
 .hx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .hx .ox{gap:6px}
 .ph{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px;counter-reset:ph}
@@ -728,8 +733,8 @@ function ovPage(){
 const OSRC=[['Oberton',W+'Oberton','Obertöne als ganzzahlige Vielfache der Grundfrequenz; Naturseptime (7), Alphorn-Fa (11) und 13. Teilton weichen ab'],['Alphorn-Fa',W+'Alphorn-Fa','11. Naturton, 551 Cent, zwischen F und Fis'],['Harmonic series (music)',E+'Harmonic_series_(music)','Abweichung von gleichstufig: 7. Teilton −31, 11. −49, 13. +41 Cent; das Horn spielte ohne Ventile nur Naturtöne'],['Harmonic seventh',E+'Harmonic_seventh','7:4 = 968,8 Cent, 31,2 Cent kleiner als gleichstufig; Teiltöne 4 bis 7 als Akkord; Barbershop-Quartette'],['Barbershop music',E+'Barbershop_music','Dominantseptakkord und Tonika rein gestimmt (nach Averill)'],['Natural trumpet',E+'Natural_trumpet','nur Naturtöne; Tonleitern ab dem 8. Teilton; 11. und 13. Teilton mit den Lippen korrigiert; Signale des Signalhorns aus dem Durdreiklang'],['Otonality and utonality',E+'Otonality_and_utonality','Molldreiklang aus den Teiltönen 10, 12 und 15; Spiegelbild (Utonalität) ein reiner Molldreiklang']];
 /* ---------- Trompete ----------
    Alle Zahlen berechnet: Schallgeschwindigkeit 343 m/s (20 °C), Luftdichte 1,2 kg/m³.
-   B-Trompete: Grundreihe auf B (große Oktave), a′ = 440 Hz; Naturtrompete in D, a′ = 415 Hz. */
-const CS=343,RHO=1.2,TF0=440*2**(-23/12),DF0=415*2**(-31/12),TL=CS/(2*TF0),DL=CS/(2*DF0);
+   C-Trompete: Grundreihe auf c (kleine Oktave), a′ = 440 Hz; Naturtrompete in C, a′ = 415 Hz. Alle Namen klingend. */
+const CS=343,RHO=1.2,TF0=440*2**(-21/12),DF0=415*2**(-33/12),TL=CS/(2*TF0),DL=CS/(2*DF0);
 const PCN=['c','cis','d','es','e','f','fis','g','as','a','b','h'];
 /* MIDI-Nummer in Helmholtz-Schreibweise: 36 = C, 48 = c, 60 = c′ */
 const hName=(m,sh)=>{const o=Math.floor(m/12)-4,b=sh&&mod(m,12)===8?'gis':PCN[mod(m,12)];return o<0?b[0].toUpperCase()+b.slice(1):b+['','′','″','‴','⁗'][o]};
@@ -744,9 +749,18 @@ const brass=(f,t0,d,amp)=>{
 const VS={1:2,2:1,3:3},VX=v=>2**(VS[v]/12)-1;
 const VC=[[],[2],[1],[1,2],[2,3],[1,3],[1,2,3]];
 const vNote=(n,vs)=>{const ext=vs.reduce((a,v)=>a+VX(v),0),nom=Math.round(12*Math.log2(n))-vs.reduce((a,v)=>a+VS[v],0),c=1200*Math.log2(n/(1+ext));
-  return{ext,nom,c,d:c-100*nom,f:TF0*n/(1+ext),name:hName(46+nom),wr:hName(48+nom)}};
+  return{ext,nom,c,d:c-100*nom,f:TF0*n/(1+ext),name:hName(48+nom)}};
 const TR={n:4,vs:new Set(),lip:0,hole:{open:false,k:8,n:11}};
 const cOf=n=>1200*Math.log2(n),dOf=n=>{const c=cOf(n);return c-100*Math.round(c/100)};
+/* Fehler einer Ventilkombination in Cent (positiv: zu hoch); Abweichung eines Griffs = dOf(Naturton) + vErr(Ventile) */
+const VX5=s=>2**(s/12)-1,vErr=vs=>100*vs.reduce((a,v)=>a+VS[v],0)-1200*Math.log2(1+vs.reduce((a,v)=>a+VX(v),0));
+/* Töne, die auch mit dem besten Griff (Naturtöne 2 bis 8 ohne den 7.) 10 Cent oder mehr danebenliegen */
+function vBad(){
+  const b={};for(const n of[2,3,4,5,6,8])VC.forEach((vs,i)=>{const x=vNote(n,vs);if(!b[x.nom]||Math.abs(x.d)<Math.abs(b[x.nom].x.d))b[x.nom]={n,i,vs,x}});
+  return Object.values(b).filter(r=>Math.abs(r.x.d)>=10).sort((p,q)=>p.x.nom-q.x.nom).map(({n,i,vs,x})=>{const e=vErr(vs),p=dOf(n),why=[],fix=[];
+    if(Math.abs(e)>=5)why.push(`${vs.join('+')} zu kurz: ${sg(e)} ct`);if(Math.abs(p)>=1)why.push(`${n}. Naturton ${p<0?'zu tief':'zu hoch'}: ${sg(p)} ct`);
+    if(vs.includes(3))fix.push('3. Zug ausziehen');else if(vs.includes(1)&&e>=5)fix.push('1. Zug ausziehen');if(p<=-5)fix.push('mit den Lippen anheben');
+    return`<tr><td><b>${x.name}</b></td><td>${vs.length?vs.join('+'):'offen'}<small>${n}. Naturton</small></td><td class=bd data-vc=${i} data-vn=${n} style="background:${heat(x.d)};color:${heatInk(x.d)}" title="Ton spielen">${sg(x.d)} ct</td><td>${why.join('<br>')}</td><td>${fix.join(', ')}</td></tr>`}).join('')}
 /* Lippen: Phase 0..1 eines verlangsamten Zyklus */
 const LPH=[[0,.3,'Der Überdruck im Mund drückt die Lippen auseinander, nach außen ins Mundstück.'],[.3,.55,'Ein schneller Luftstrahl schießt durch den engen Spalt. Dort ist der Druck niedrig (Bernoulli), das zieht die Lippen wieder zusammen.'],[.55,.7,'Die Lippen schließen sich, der Luftstrom reißt ab.'],[.7,1,'Der Luftstoß läuft als Druckwelle durchs Rohr, wird am Schallbecher zurückgeworfen und kommt wieder am Mundstück an: Er gibt den Takt für den nächsten Stoß.']];
 const lipGap=ph=>ph<.55?Math.sin(Math.PI*ph/.55):0;
@@ -790,23 +804,26 @@ function drawTube(cv,t){
   c.fillStyle=blue;c.globalAlpha=.18;c.beginPath();for(let k=0;k<=300;k++){const u=k/300;c.lineTo(X(u),mid-A*Math.abs(p(u)))}for(let k=300;k>=0;k--){const u=k/300;c.lineTo(X(u),mid+A*Math.abs(p(u)))}c.fill();c.globalAlpha=1;
   c.strokeStyle=blue;c.lineWidth=2.5;c.beginPath();for(let k=0;k<=300;k++){const u=k/300;c.lineTo(X(u),mid-A*p(u)*w)}c.stroke();
   c.fillStyle=mute;for(const u of nodes)if(u<=1.001){c.beginPath();c.arc(X(Math.min(u,1)),mid,3,0,7);c.fill()}}
-/* Resonanzen: Zylinder gleicher Länge (ein Ende zu) gegen Trompete (schematisch) */
+/* Resonanzen: gerades Rohr gleicher Länge (ein Ende zu) gegen Trompete, schematisch.
+   Graue Pfeile: die k-te Resonanz des geraden Rohrs, (2k − 1) · c/4L, wird zur k-ten der Trompete, k · c/2L */
 function resChart(box){
   const s=box.querySelector('svg');
-  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=W<600?110:170,m=14,top=1000,X=f=>L+(W-L-m)*f/top,y1=50,y2=130,nar=W<600;
-    let g=`<line class=ax x1=${L} x2=${W-m} y1=${H-22} y2=${H-22} />`;
-    for(let f=0;f<=top;f+=200)g+=`<line class=ax x1=${X(f)} x2=${X(f)} y1=${H-26} y2=${H-18} /><text class=tick x=${X(f)} y=${H-4} text-anchor=middle>${f}${f===top?' Hz':''}</text>`;
-    g+=`<text class=lab x=0 y=${y1-14}>Zylinder</text><text class=tick x=0 y=${y1+4}>${nar?'1, 3, 5, 7 …':'nur 1, 3, 5, 7 …'}</text><text class=lab x=0 y=${y2-14}>Trompete</text><text class=tick x=0 y=${y2+4}>${nar?'2, 3, 4, 5 …':'fast 2, 3, 4, 5 …'}</text>`;
-    const fc=CS/(4*TL);for(let k=1;k*fc<=top;k+=2)g+=`<line class=cy x1=${X(k*fc)} x2=${X(k*fc)} y1=${y1-24} y2=${y1+14} /><text class=nc x=${X(k*fc)} y=${y1+28} text-anchor=middle>${k}</text>`;
-    g+=`<line class="tr x" x1=${X(TF0*.75)} x2=${X(TF0*.75)} y1=${y2-24} y2=${y2+14}><title>1. Resonanz: liegt tiefer, wird nicht gespielt</title></line>`;
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const nar=W<600,L=nar?92:170,m=14,top=1000,X=f=>L+(W-L-m)*f/top,y1=46,y2=150,fc=CS/(4*TL),lo=TF0*.75;
+    let g=`<defs><marker id=rah viewBox="0 0 8 8" refX=7 refY=4 markerWidth=8 markerHeight=8 markerUnits=userSpaceOnUse orient=auto><path d="M0 0L8 4L0 8z" fill="var(--mute)" /></marker></defs><line class=ax x1=${L} x2=${W-m} y1=${H-22} y2=${H-22} />`;
+    for(let f=0;f<=top;f+=200)g+=`<line class=ax x1=${X(f)} x2=${X(f)} y1=${H-26} y2=${H-18} /><text class=tick x=${f===top?W-m:X(f)} y=${H-4} text-anchor=${f===top?'end':'middle'}>${f}${f===top?' Hz':''}</text>`;
+    g+=`<text class=lab x=0 y=${y1-14}>Gerades Rohr</text><text class=tick x=0 y=${y1+4}>${nar?'1, 3, 5 …':'nur 1, 3, 5, 7 …'}</text><text class=lab x=0 y=${y2-14}>Trompete</text><text class=tick x=0 y=${y2+4}>${nar?'2, 3, 4 …':'fast 2, 3, 4, 5 …'}</text>`;
+    for(let k=1;(2*k-1)*fc<=top;k++){const a=(2*k-1)*fc,b=k===1?lo:k*TF0,on=k===TR.n;
+      g+=`<line class=cy x1=${X(a)} x2=${X(a)} y1=${y1-24} y2=${y1+14}${on?' style="stroke-width:5"':''} /><text class=nc x=${X(a)} y=${y1+28} text-anchor=middle>${2*k-1}</text>`;
+      if(b<=top)g+=`<line class=mv x1=${X(a)} y1=${y1+34} x2=${X(b)} y2=${y2-28} marker-end="url(#rah)"${on?' style="stroke-width:2.5;opacity:1"':''} />`}
+    g+=`<line class=tr x1=${X(lo)} x2=${X(lo)} y1=${y2-24} y2=${y2+14} style="stroke-width:1.5"><title>1. Resonanz: liegt zu tief, wird nicht gespielt</title></line><text class=nc x=${X(lo)} y=${y2+28} text-anchor=middle>1</text>`;
     for(let n=2;n*TF0<=top;n++)g+=`<line class=tr x1=${X(n*TF0)} x2=${X(n*TF0)} y1=${y2-24} y2=${y2+14}${n===TR.n?' style="stroke-width:6"':''} /><text class=nt x=${X(n*TF0)} y=${y2+28} text-anchor=middle>${n}</text>`;
-    g+=`<line x1=${X(TF0)} x2=${X(TF0)} y1=${y2-30} y2=${y2+14} stroke="var(--mute)" stroke-dasharray="2 4" /><text class=nc x=${X(TF0)} y=${y2-34} text-anchor=middle>${nar?'1':'Grundton 1'}</text>`;
+    g+=`<line x1=${X(TF0)} x2=${X(TF0)} y1=${y2-24} y2=${y2+14} stroke="var(--mute)" stroke-dasharray="2 4"><title>Pedalton: keine Resonanz</title></line>${nar?'':`<text class=nc x=${X(TF0)+4} y=${y2-30}>Pedalton</text>`}`;
     s.innerHTML=g};
   watch(s,draw)}
 function trPage(){
   const nt=n=>{const x=vNote(n,[]);return`<button class=pt data-tn=${n}><b>${n}. Teilton</b><strong>${x.name}</strong><span class=num>${hz1(x.f)} Hz</span><span class=num>${n===7?'zu tief, kaum genutzt':sg(x.d)+' ct'}</span></button>`};
-  const vt=`<table class=vt><thead><tr><th>Ventile</th><th style="text-align:left">Halbtöne</th>${[2,3,4,5,6,8].map(n=>`<th>${n}. Teilton</th>`).join('')}</tr></thead><tbody>${VC.map((vs,i)=>`<tr><td class=nm>${vs.length?vs.join('+'):'offen'}</td><td class=nm style="font-weight:400">−${vs.reduce((a,v)=>a+VS[v],0)}</td>${[2,3,4,5,6,8].map(n=>{const x=vNote(n,vs);return`<td data-vc=${i} data-vn=${n} style="background:${heat(x.d)};color:${heatInk(x.d)}" title="klingend ${x.name}, notiert ${x.wr}: ${sg(x.d)} ct gegenüber gleichstufig"><b>${x.name}</b>${sg(x.d)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
-  const dt=n=>{const f=DF0*n,d=dOf(n),nm=hName(38+Math.round(cOf(n)/100),1);return`<button class="pt${Math.abs(d)>25?' odd':''}" data-dn=${n}><b>${n}. Teilton</b><strong>${nm}</strong><span class=num>${hz1(f)} Hz</span><span class=num>${sg(d)} ct</span></button>`};
+  const vt=`<table class=vt><thead><tr><th>Ventile</th><th style="text-align:left">Halbtöne</th>${[2,3,4,5,6,8].map(n=>`<th>${n}. Teilton</th>`).join('')}</tr></thead><tbody>${VC.map((vs,i)=>`<tr><td class=nm>${vs.length?vs.join('+'):'offen'}</td><td class=nm style="font-weight:400">−${vs.reduce((a,v)=>a+VS[v],0)}</td>${[2,3,4,5,6,8].map(n=>{const x=vNote(n,vs);return`<td data-vc=${i} data-vn=${n} style="background:${heat(x.d)};color:${heatInk(x.d)}" title="${x.name}: ${sg(x.d)} ct gegenüber gleichstufig"><b>${x.name}</b>${sg(x.d)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+  const dt=n=>{const f=DF0*n,d=dOf(n),nm=hName(36+Math.round(cOf(n)/100));return`<button class="pt${Math.abs(d)>25?' odd':''}" data-dn=${n}><b>${n}. Teilton</b><strong>${nm}</strong><span class=num>${hz1(f)} Hz</span><span class=num>${sg(d)} ct</span></button>`};
   const hb=(id,lab,sub)=>`<button class=stop data-hole=${id}>${playSvg} ${lab}<span class=note style="font-weight:400">&nbsp;${sub}</span></button>`;
   return`<section class="hero band"><div class=wrap><div><h1>Wie eine Trompete funktioniert</h1><p class=meta style="margin-bottom:0">Lippen, Luftsäule, Ventile und Löcher</p></div><p class=lede>Die Lippen erzeugen den Ton, aber das Rohr bestimmt seine Höhe: Es lässt nur bestimmte Eigenfrequenzen zu, die Naturtöne. Ventile machen das Rohr länger, die Löcher der heutigen Barocktrompete stören gezielt einzelne Resonanzen.</p></div></section>
   <section class=band><div class="wrap tw2"><div class=prose><h2>1. Die Lippen: ein Ventil, das sich selbst öffnet und schließt</h2>
@@ -819,39 +836,50 @@ function trPage(){
   <p><b>Bernoulli erklärt aber nicht die Tonhöhe.</b> Er sorgt dafür, dass der Luftstrom mit der Spaltbreite schwankt und die Lippen überhaupt schwingen können, wie beim Summen ohne Instrument. Welche Frequenz herauskommt, entscheidet die Luftsäule: Jeder Stoß läuft als Druckwelle durchs Rohr, wird am Schallbecher zurückgeworfen und drückt im Mundstück wieder gegen die Lippen. Nur bei den Eigenfrequenzen des Rohrs kommt dieser Druck im richtigen Moment zurück. Der Spieler spannt die Lippen so, dass ihre eigene Schwingfrequenz in der Nähe der gewünschten Resonanz liegt; das Rohr zieht sie dann genau darauf. In der Akustik heißen die Lippen deshalb ein Ventil, das vom Munddruck aufgedrückt wird.</p></div>
   <div><canvas class="anim lips" role=img aria-label="Lippen im Querschnitt: öffnen, Luftstrahl, schließen, zurückkommende Druckwelle; darunter die Spaltöffnung über der Zeit"></canvas><p class=note>Schematisch und rund tausendmal verlangsamt. Unten: Öffnung des Spalts über zwei Zyklen; der Punkt ist der jetzige Moment.</p></div></div></section>
   <section class=band><div class=wrap><h2>2. Eigenfrequenzen: welche Töne das Rohr zulässt</h2>
-  <div class=prose><p>Eine B-Trompete ist ein rund ${m1(TL)} langes, aufgewickeltes Rohr. Im Mundstück liegt ein Druckbauch (die Lippen sind fast zu), am Schallbecher ein Druckknoten (dort geht die Welle ins Freie). Eine Welle, die hin und zurück läuft, braucht dafür 2 L / c = ${((2*TL/CS)*1000).toFixed(1).replace('.',',')} ms. Passt eine ganze Zahl von Schwingungen in diese Zeit, verstärkt sich der Ton: Das sind die Eigenfrequenzen, ungefähr ganzzahlige Vielfache von c / 2L = ${hz1(TF0)} Hz, dem tiefen B.</p>
-  <p>Ein einfacher Zylinder mit einem geschlossenen Ende hätte nur die ungeraden Vielfache 1, 3, 5, 7 … von c / 4L. Erst die Form macht daraus eine fast vollständige Reihe 2, 3, 4, 5 …: Der Schallbecher wirft tiefe Töne schon früh im Trichter zurück, sie „sehen“ ein kürzeres Rohr und werden angehoben; das Mundstück mit seinem Kessel senkt die hohen Resonanzen. Die unterste Resonanz liegt viel tiefer als das B und wird nicht genutzt. Der Pedalton B klingt trotzdem: Seine Obertöne 2, 3, 4 … treffen die Resonanzen. Oberhalb von etwa 1 kHz strahlt der Becher den Schall zum größten Teil ab, die Resonanzen werden schwach, deshalb sind sehr hohe Töne schwer.</p></div>
-  <div class="fig res" id=res><svg role=img aria-label="Resonanzen eines Zylinders gegen die Resonanzen einer Trompete auf einer Frequenzachse"></svg></div>
-  <p class=note>Schematisch. Zylinder: gleiche Länge, ein Ende zu, berechnet. Trompete: idealisiert als genaue Vielfache von ${hz1(TF0)} Hz; die gestrichelte erste Resonanz ist nur ungefähr eingezeichnet.</p>
-  <h3 style="margin:18px 0 6px">Die Naturtöne der B-Trompete (klingend, a′ = 440 Hz)</h3>
+  <div class=prose><p>Gerechnet wird hier mit der C-Trompete: Ihre Töne klingen so, wie sie heißen. Die verbreitete B-Trompete ist etwas länger und klingt einen Ganzton tiefer, ihre Stimmen werden deshalb einen Ganzton höher notiert; Griffe und Naturtöne sind dieselben. Eine C-Trompete ist ein rund ${m1(TL)} langes, aufgewickeltes Rohr. Ein Druckstoß von den Lippen läuft bis zum Schallbecher, wird dort zurückgeworfen und ist nach 2 L / c = ${((2*TL/CS)*1000).toFixed(1).replace('.',',')} ms wieder am Mundstück. Das Rohr verstärkt nur Frequenzen, bei denen die zurückkommende Welle im richtigen Moment eintrifft und den nächsten Stoß der Lippen unterstützt. Das sind seine <b>Eigenfrequenzen</b> oder Resonanzen. Ohne Ventile kann man nur auf ihnen spielen, sie sind die Naturtöne.</p>
+  <h3 style="margin:16px 0 8px">Zuerst ein gerades Rohr</h3>
+  <p>Am Mundstück ist das Rohr durch die Lippen fast verschlossen. Dort schwankt der Druck am stärksten, ein <b>Druckbauch</b>. Am offenen Ende geht die Welle ins Freie, der Druck bleibt beim Luftdruck, ein <b>Druckknoten</b>. Zwischen Bauch und Knoten passt eine Viertel-Wellenlänge, oder drei Viertel, fünf Viertel und so weiter. Ein gerades Rohr dieser Länge hätte deshalb nur die <b>ungeraden</b> Vielfachen 1, 3, 5, 7 … von c / 4L = ${hz1(CS/(4*TL))} Hz. Die Töne stünden im Verhältnis 1 : 3 : 5 : 7, jeder zweite Ton der Obertonreihe fehlte, auch die Oktave. So klingt etwa eine Klarinette.</p>
+  <h3 style="margin:16px 0 8px">Was Becher und Mundstück daraus machen</h3>
+  <p>Der Schallbecher weitet sich allmählich. Tiefe Töne mit langer Wellenlänge werden schon im Trichter zurückgeworfen: Für sie ist das Rohr kürzer, sie klingen höher. Hohe Töne laufen fast bis zum Rand und werden kaum verschoben. Das Mundstück mit Kessel und enger Bohrung zieht die hohen Resonanzen etwas herunter, damit die Reihe oben nicht auseinanderläuft. Zusammen rückt jede Resonanz des geraden Rohrs um ungefähr ${hz1(CS/(4*TL))} Hz nach oben, die grauen Pfeile in der Abbildung. Aus 3, 5, 7 … × ${hz1(CS/(4*TL))} Hz werden so 2, 3, 4 … × ${hz1(TF0)} Hz: fast genau eine Obertonreihe auf c. Für die tiefen Töne ist das ein großer Sprung, eine Quarte und mehr, für die hohen nur noch etwa ein Halbton.</p>
+  <p>Nur die unterste Resonanz kommt nicht mit. Sie liegt mit etwa ${Math.round(TF0*.75)} Hz weit unter diesem c, gehört nicht zur Reihe und wird nicht gespielt. Das c selbst lässt sich trotzdem blasen, als <b>Pedalton</b>: Es hat keine eigene Resonanz, aber seine Obertöne 2, 3, 4 … treffen genau die Resonanzen und tragen ihn. Oberhalb von etwa 1 kHz strahlt der Becher den Schall größtenteils ab, statt ihn zurückzuwerfen. Die Resonanzen werden schwach, deshalb sind sehr hohe Töne schwer.</p></div>
+  <div class="fig res" id=res><svg role=img aria-label="Resonanzen eines geraden Rohrs und einer Trompete auf einer Frequenzachse, mit Pfeilen, welche Resonanz wohin wandert"></svg></div>
+  <p class=note>Schematisch, für ${m1(TL)} Rohr. Oben: gerades Rohr, ein Ende zu, berechnet. Unten: Trompete, idealisiert als genaue Vielfache von ${hz1(TF0)} Hz; die schwache Linie 1 ist ihre unterste Resonanz, nur ungefähr eingezeichnet. Gestrichelt: der Pedalton, ohne Resonanz. Pfeile: welche Resonanz des geraden Rohrs zu welcher der Trompete wird; dick die gewählte.</p>
+  <h3 style="margin:18px 0 6px">Die Naturtöne der C-Trompete (a′ = 440 Hz)</h3>
   <canvas class="anim tube" data-k=n role=img aria-label="Abgerolltes Rohr mit der Druckverteilung der gewählten Resonanz"></canvas>
-  <p class=note>Druck im abgerollten Rohr bei der gewählten Resonanz, schematisch: Bauch am Mundstück, Knoten (Punkte) im Rohr und am Becher. Für den n-ten Teilton hat das Rohr n − 1 Knoten im Inneren.</p>
+  <p class=note>Die Trompete abgerollt, links Mundstück, rechts Becher. Die blaue Linie zeigt, wie stark der Druck an jeder Stelle bei der gewählten Resonanz schwankt: am stärksten am Mundstück, gar nicht an den Knoten (Punkte). Die n-te Resonanz hat n Knoten, der letzte liegt am Becher. Gezeichnet ist das Muster des geraden Rohrs; Becher und Mundstück verzerren es etwas, das macht die Frequenzen harmonisch. Ein Feld unten wählt die Resonanz und spielt den Ton.</p>
   <div class="pts p7">${[2,3,4,5,6,7,8].map(nt).join('')}</div>
   <p class=note>Cent: Abstand zum gleichstufigen Ton. Der 5. Teilton ist 14 Cent zu tief, der 7. sogar 31 Cent. Ohne Ventile hat man nur diese Töne, darum bestehen Signale aus dem Durdreiklang (siehe <a href="#obertoene">Obertöne</a>).</p></div></section>
   <section class=band><div class=wrap><h2>3. Ventile: das Rohr verlängern</h2>
   <div class=tw2><div class=prose><p>Ein Ventil lenkt die Luft durch ein zusätzliches Rohrstück. Das Rohr wird länger, <b>alle</b> Eigenfrequenzen rutschen gemeinsam nach unten. Um s Halbtöne tiefer zu klingen, muss die Länge auf das 2<sup>s/12</sup>-fache wachsen:</p>
   <ul><li>2. Ventil: 1 Halbton, + ${(VX(2)*100).toFixed(1).replace('.',',')} % ≈ ${cm(VX(2)*TL)}</li><li>1. Ventil: 2 Halbtöne, + ${(VX(1)*100).toFixed(1).replace('.',',')} % ≈ ${cm(VX(1)*TL)}</li><li>3. Ventil: 3 Halbtöne, + ${(VX(3)*100).toFixed(1).replace('.',',')} % ≈ ${cm(VX(3)*TL)}</li></ul>
   <p>Mit 7 Griffen (0 bis 6 Halbtöne) unter jedem Naturton schließen sich die Lücken zwischen den Naturtönen zur chromatischen Tonleiter.</p>
-  <p><b>Das Problem der Kombinationen.</b> Jedes Zusatzrohr ist für die kurze, offene Trompete zugeschnitten. Drückt man zwei Ventile, ist das Rohr schon länger, und das zweite Stück ist im Verhältnis zu kurz. 1+3 soll 5 Halbtöne tiefer klingen, liefert aber nur ${cc(1200*Math.log2(1+VX(1)+VX(3)))} Cent, ist also ${cc(500-1200*Math.log2(1+VX(1)+VX(3)))} Cent zu hoch; 1+2+3 ist ${cc(600-1200*Math.log2(1+VX(1)+VX(2)+VX(3)))} Cent zu hoch. Deshalb haben Trompeten am 1. und 3. Ventilzug Daumensattel und Fingerring: Der Spieler zieht den Zug während des Spiels heraus. Tuben und Euphonien lösen das oft mit Kompensationsventilen, die bei Kombinationen ein weiteres Rohrstück zuschalten.</p>
+  <p><b>Warum Kombinationen zu hoch sind.</b> Jedes Zusatzrohr ist für die kurze, offene Trompete zugeschnitten. Drückt man zwei Ventile, ist das Rohr durch das erste schon länger. Für dieselben Halbtöne müsste das zweite Zusatzrohr nun ebenfalls länger sein, es ist aber gleich lang geblieben. Beispiel 1+3: Für 5 Halbtöne muss das Rohr um ${(VX5(5)*100).toFixed(2).replace('.',',')} % wachsen, die beiden Zusatzrohre bringen nur ${(VX(1)*100).toFixed(2).replace('.',',')} % + ${(VX(3)*100).toFixed(2).replace('.',',')} % = ${((VX(1)+VX(3))*100).toFixed(2).replace('.',',')} %. Der Ton sinkt um ${cc(500-vErr([1,3]))} statt 500 Cent und ist damit ${cc(vErr([1,3]))} Cent zu hoch. Je mehr Ventile und je länger ihre Rohre, desto größer der Fehler:</p>
+  <ul>${VC.filter(v=>v.length>1).map(v=>`<li>${v.join('+')}: ${v.reduce((a,x)=>a+VS[x],0)} Halbtöne, <b>${cc(vErr(v))} Cent</b> zu hoch</li>`).join('')}</ul>
+  <p><b>Dazu kommt der Naturton selbst.</b> Ventile verschieben die ganze Reihe gemeinsam. Ein Naturton, der schon schief liegt, bleibt es mit jedem Griff: Auf dem 5. Naturton ist alles ${cc(-dOf(5))} Cent zu tief, auf dem 7. sogar ${cc(-dOf(7))} Cent. Beide Fehler addieren sich. Jedes Feld der Tabelle unten ist der Fehler seiner Zeile (Ventile) plus der seiner Spalte (Naturton), etwa 1+3 auf dem 5. Naturton: ${sg(vErr([1,3]))} ${sg(dOf(5)).replace('−','− ')} = ${sg(vErr([1,3])+dOf(5))} Cent. Manchmal heben sich die Fehler fast auf: 2+3 auf dem 5. Naturton ist mit ${sg(vErr([2,3])+dOf(5))} Cent sauber.</p>
+  <p><b>Was Trompeter dagegen tun.</b> Viele Töne lassen sich auf zwei benachbarten Naturtönen greifen, dann nimmt man den saubereren Griff. Für die tiefsten Töne gibt es keine Wahl. Deshalb haben Trompeten am 1. und 3. Ventilzug Daumensattel und Fingerring: Der Spieler zieht den Zug während des Spiels heraus und verlängert so das Zusatzrohr, das zu kurz ist. Die zu tiefen Töne des 5. Naturtons hebt er mit den Lippen an. Tuben und Euphonien lösen das oft mit Kompensationsventilen, die bei Kombinationen ein weiteres Rohrstück zuschalten.</p>
   <p>Erfunden wurden Ventile für Blechblasinstrumente um 1814/1818 von Heinrich Stölzel und Friedrich Blühmel; das Pumpventil heutiger Jazz- und Orchestertrompeten geht auf François Périnet (1838) zurück, deutsche Konzerttrompeten haben Drehventile.</p></div>
   <div><div class=ctl><span>Ventile drücken</span><div class=vv>${[1,2,3].map(v=>`<button data-v3=${v} aria-pressed=false>${v}<small>−${VS[v]} HT</small></button>`).join('')}</div></div>
   <div class=ctl style="margin-top:14px"><span>Naturton</span><div class=seg>${[2,3,4,5,6,8].map(n=>`<button data-vn2=${n} aria-pressed=${n===TR.n}>${n}.</button>`).join('')}</div></div>
   <div class=ro style="margin-top:14px" id=vro></div></div></div>
   <h3 style="margin:22px 0 6px">Alle Griffe auf den Naturtönen 2 bis 8</h3>
-  <p class=note>Klingend, mit dem Abstand zum gleichstufigen Ton in Cent. Ventile einzeln gleichstufig gestimmt, ohne Zugkorrektur und ohne Nachhelfen mit den Lippen. Ein Feld spielt den Ton.</p>
-  <div class=tw>${vt}</div>${legend}</div></section>
+  <p class=note>Mit dem Abstand zum gleichstufigen Ton in Cent. Ventile einzeln gleichstufig gestimmt, ohne Zugkorrektur und ohne Nachhelfen mit den Lippen. Ein Feld spielt den Ton.</p>
+  <div class=tw>${vt}</div>${legend}
+  <h3 style="margin:22px 0 6px">Welche Töne unsauber sind</h3>
+  <div class=prose><p>Nimmt man für jeden Ton den besten Griff aus der Tabelle, bleiben diese Töne 10 Cent oder mehr daneben. Am schlimmsten sind die tiefen cis′ und d′ sowie fis und g: Für sie gibt es nur 1+2+3 oder 1+3, darum der Ring am 3. Zug. Die übrigen Fehler wiederholen sich auf jedem Naturton: 1+2 und 2+3 sind immer etwas zu hoch, der 5. Naturton immer zu tief.</p></div>
+  <p class=note>C-Trompete. Auf der B-Trompete sind es dieselben Griffe und dieselben notierten Töne, sie klingen nur einen Ganzton tiefer. Ohne Zugkorrektur und Lippen gerechnet. Ein Feld in der Spalte Abweichung spielt den Ton.</p>
+  <div class=tw><table class=bt><thead><tr><th>Ton</th><th>bester Griff</th><th>Abweichung</th><th>warum</th><th>Abhilfe</th></tr></thead><tbody>${vBad()}</tbody></table></div></div></section>
   <section class=band><div class=wrap><h2>4. Naturtrompete und Löcher</h2>
-  <div class=prose><p>Die Trompete der Barockzeit hatte keine Ventile. In D ist ihr Rohr mit rund ${m1(DL)} fast doppelt so lang wie das der B-Trompete (berechnet für a′ = 415 Hz). Die Melodien liegen deshalb hoch in der Reihe, im Clarinregister ab dem 8. Teilton, wo die Naturtöne eine Tonleiter bilden. Drei davon passen nicht: Der 11. liegt zwischen g″ und gis″, der 13. zwischen b″ und h″, der 14. ist zu tief. Die Trompeter der Zeit trieben diese Töne mit den Lippen zurecht.</p></div>
+  <div class=prose><p>Die Trompete der Barockzeit hatte keine Ventile. Sie stand meist in D oder C; in C ist ihr Rohr mit rund ${m1(DL)} etwa doppelt so lang wie das der heutigen C-Trompete (berechnet für a′ = 415 Hz). Die Melodien liegen deshalb hoch in der Reihe, im Clarinregister ab dem 8. Teilton, wo die Naturtöne eine Tonleiter bilden. Drei davon passen nicht: Der 11. liegt zwischen f″ und fis″, der 13. zwischen as″ und a″, der 14. ist zu tief. Die Trompeter der Zeit trieben diese Töne mit den Lippen zurecht.</p></div>
   <div class="pts p9">${[8,9,10,11,12,13,14,15,16].map(dt).join('')}</div>
-  <p class=note>Naturtrompete in D, a′ = 415 Hz, Cent zum nächsten gleichstufigen Ton. <span style="color:var(--red);font-weight:600">Rot:</span> mehr als 25 Cent daneben.</p>
+  <p class=note>Naturtrompete in C, a′ = 415 Hz, Cent zum nächsten gleichstufigen Ton. <span style="color:var(--red);font-weight:600">Rot:</span> mehr als 25 Cent daneben.</p>
   <div class=tw2 style="margin-top:14px"><div class=prose><h3 style="margin-bottom:8px">Wie ein Loch wirkt</h3>
   <p>Die meisten heutigen „Barocktrompeten“ haben drei oder vier kleine Löcher im Rohr. Sie sind eine Erfindung des 20. Jahrhunderts (Otto Steinkopf, um 1960), historisch sind sie nicht. Ein offenes Loch lässt die Luft entweichen: An dieser Stelle kann sich kaum Druck aufbauen, das Loch erzwingt dort ungefähr einen <b>Druckknoten</b>.</p>
-  <p>Resonanzen, die an dieser Stelle ohnehin einen Knoten haben, stört das Loch nicht. Alle anderen werden verschoben und gedämpft. Liegt das Loch so, dass das Rohr bis dorthin wie ein kürzeres Rohr wirkt, entsteht eine zweite Naturtonreihe. Im Schema unten sitzt es bei ¾ der Länge: Das vordere Stück klingt wie eine Trompete in G, eine Quarte höher. Deren 8. Teilton ist das reine g″, das in der D-Reihe fehlt, deren 10. ein h″, das viel besser passt als der 13. Teilton. Dazu kommen je nach System Löcher für weitere Töne, etwa gis″.</p>
+  <p>Resonanzen, die an dieser Stelle ohnehin einen Knoten haben, stört das Loch nicht. Alle anderen werden verschoben und gedämpft. Liegt das Loch so, dass das Rohr bis dorthin wie ein kürzeres Rohr wirkt, entsteht eine zweite Naturtonreihe. Im Schema unten sitzt es bei ¾ der Länge: Das vordere Stück klingt wie eine Trompete in F, eine Quarte höher. Deren 8. Teilton ist das reine f″, das in der C-Reihe fehlt, deren 10. ein a″, das viel besser passt als der 13. Teilton. Dazu kommen je nach System Löcher für weitere Töne, etwa fis″.</p>
   <p>Das Loch ist klein und kein echtes Rohrende. Es macht die gewünschte Resonanz nur stärker als ihre Nachbarn, die Lippen müssen den Ton immer noch treffen. Wegen Mundstück und Becher liegt es am echten Instrument auch nicht genau bei ¾. Wo das Loch einen Knoten einer Resonanz trifft, spricht man von einem Knotenloch.</p></div>
   <div><canvas class="anim tube" data-k=hole role=img aria-label="Abgerolltes Rohr mit Loch bei drei Vierteln der Länge und der Druckverteilung"></canvas>
-  <div class=hx><div class=ox><b>g″</b>${hb('g0','11. Teilton, Loch zu',sg(cOf(11/8)-500)+' ct')}${hb('g1','8. Teilton der G-Reihe, Loch offen',sg(1200*Math.log2(4/3)-500)+' ct')}</div>
-  <div class=ox><b>h″</b>${hb('h0','13. Teilton, Loch zu',sg(cOf(13/8)-900)+' ct')}${hb('h1','10. Teilton der G-Reihe, Loch offen',sg(1200*Math.log2(40/24)-900)+' ct')}</div></div>
-  <p class=note>Idealisiertes Rohr, Cent gegenüber gleichstufig. g″ mit offenem Loch ist die reine Quarte über d″ (4:3), h″ die reine große Sexte (5:3).</p></div></div></div></section>
+  <div class=hx><div class=ox><b>f″</b>${hb('g0','11. Teilton, Loch zu',sg(cOf(11/8)-500)+' ct')}${hb('g1','8. Teilton der F-Reihe, Loch offen',sg(1200*Math.log2(4/3)-500)+' ct')}</div>
+  <div class=ox><b>a″</b>${hb('h0','13. Teilton, Loch zu',sg(cOf(13/8)-900)+' ct')}${hb('h1','10. Teilton der F-Reihe, Loch offen',sg(1200*Math.log2(40/24)-900)+' ct')}</div></div>
+  <p class=note>Idealisiertes Rohr, Cent gegenüber gleichstufig. f″ mit offenem Loch ist die reine Quarte über c″ (4:3), a″ die reine große Sexte (5:3).</p></div></div></div></section>
   <section class="band src"><div class=wrap><h2>Quellen</h2><ul>
   <li>Murray Campbell, Joël Gilbert, Arnold Myers: <i>The Science of Brass Instruments</i>. Springer/ASA Press 2021 – Lippen als Ventil, Eingangsimpedanz, Ventile, Naturtrompete</li>
   <li>Neville H. Fletcher, Thomas D. Rossing: <i>The Physics of Musical Instruments</i>. 2. Aufl., Springer 1998 – Lippenventil, Resonanzen von Rohr, Mundstück und Schallbecher</li>
@@ -865,7 +893,7 @@ function vUpd(){
   document.querySelectorAll('[data-vn2]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.vn2===TR.n));
   const ci=VC.findIndex(c=>c.join()===vs.join());document.querySelectorAll('.vt td[data-vc]').forEach(td=>td.classList.toggle('on',+td.dataset.vc===ci&&+td.dataset.vn===TR.n));
   const seg=[['b0',1],...vs.map(v=>['b'+v,VX(v)])],tot=1+x.ext;
-  e.innerHTML=`<dl><dt>Griff</dt><dd>${vs.length?vs.join(' + '):'offen'}, ${TR.n}. Naturton</dd><dt>Rohrlänge</dt><dd><span class=num>${mtr(TL*tot)}</span>${vs.length?` (+ ${cm(TL*x.ext)})`:''}</dd><dt>Ton</dt><dd>klingend <b>${x.name}</b>, notiert ${x.wr} · <span class=num>${hz1(x.f)} Hz</span></dd><dt>Abweichung</dt><dd><span class=num>${sg(x.d)} ct</span> gegenüber gleichstufig</dd></dl>
+  e.innerHTML=`<dl><dt>Griff</dt><dd>${vs.length?vs.join(' + '):'offen'}, ${TR.n}. Naturton</dd><dt>Rohrlänge</dt><dd><span class=num>${mtr(TL*tot)}</span>${vs.length?` (+ ${cm(TL*x.ext)})`:''}</dd><dt>Ton</dt><dd><b>${x.name}</b> · <span class=num>${hz1(x.f)} Hz</span></dd><dt>Abweichung</dt><dd><span class=num>${sg(x.d)} ct</span> gegenüber gleichstufig</dd><dt>davon</dt><dd>Naturton <span class=num>${sg(dOf(TR.n))} ct</span>, Ventile <span class=num>${sg(vErr(vs))} ct</span></dd></dl>
   <div class=lbar title="Grundrohr und Zusatzrohre">${seg.map(([c,w])=>`<i class=${c} style="width:${(w/1.45*100).toFixed(1)}%"></i>`).join('')}</div><p class=note style="margin:0">Grau: offenes Rohr; Farben: Zusatzrohre der Ventile.</p>`}
 function trInit(){resChart(document.getElementById('res'));TR.vs=new Set();TR.n=4;TR.hole={open:false,k:8,n:11};vUpd()}
 function trTone(f,d=1.6){stop();const a=ac();brass(f,a.currentTime+.05,d,.22)}
