@@ -26,6 +26,9 @@
   Teil (Lippen, Mundstück, Rohr, Schallbecher, Ventile, Züge, zum Vergleich die
   Naturtrompete), das neue Teil hervorgehoben, noch fehlende Teile blass; die
   Luft fließt sichtbar durch das Instrument, über die Züge gedrückter Ventile
+- immer die deutsche Trompete: Drehventile mit Drückern in der Zeichnung,
+  Drehventil im Schnitt (Rotor mit zwei Kanälen, um 90° gedreht), Trigger statt
+  Fingerring und Daumensattel; Périnet-Ventile nur noch als Hinweis
 - jede Erklärung mit Bild: Bernoulli an einer Engstelle mit Steigrohren,
   Mundstück im Schnitt, Echo eines Druckstoßes im geraden Rohr (Unterdruck am
   offenen Ende, Grundton c/4L), Resonanzen des geraden Rohrs zum Anhören,

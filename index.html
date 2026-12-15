@@ -323,7 +323,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 #bsvg .stem,.vlf .stem{stroke:var(--mute);stroke-width:4}
 #bsvg .btn,.vlf .btn{fill:var(--bg);stroke:var(--ink);stroke-width:2}#bsvg .btn.on,.vlf .btn.on{fill:var(--ink)}
 #bsvg .bn{font:650 15px Literata,Georgia,serif;fill:var(--ink)}#bsvg .btn.on+.bn{fill:var(--bg)}
-#bsvg .ring{fill:none;stroke:var(--ink);stroke-width:3}
+#bsvg .ring{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+#bsvg .rot{fill:none;stroke:light-dark(#6b5212,#f3dd96);stroke-width:3}
+.vlf .chn{fill:none;stroke:var(--panel);stroke-width:13;stroke-linecap:butt}.vlf .rarr{fill:none;stroke:var(--ink);stroke-width:2}
 #bsvg .hole{fill:var(--brass);stroke:var(--ink);stroke-width:2}#bsvg .hole.op{fill:var(--ink)}
 #bsvg .bl{font:600 21px "Source Sans 3",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px}
 #bsvg .air,.mpf .air,.vlf .air{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:7 9;stroke-linecap:round}
@@ -847,7 +849,7 @@ function resChart(box){
    Eine Zeichnung (viewBox 820 × 340) neben den Schritten; sie zeigt alle Teile bis zum aktuellen Schritt,
    das neue Teil mit blauem Rand. Die Luft fließt als gestrichelte Linie, durch gedrückte Ventile über deren Züge. */
 const BX={1:350,2:410,3:470},BD=v=>12+VX(v)*TL*100*1.1,ZS=5;
-const STEPS=[['Lippen','Die Lippen zerhacken den Luftstrom.'],['Mundstück','Rand für die Lippen, Kessel und enge Bohrung.'],['Rohr',()=>`Rund ${m1(TL)} Rohr, aufgewickelt, mit Stimmzug. Noch ohne Becher.`],['Schallbecher','Der Becher macht aus den Resonanzen eine Obertonreihe.'],['Ventile',()=>`Drei Umwege: ${[2,1,3].map(v=>cm(VX(v)*TL)).join(', ')}.`],['Züge','Ring und Daumensattel: Züge während des Spiels verlängern.'],['Naturtrompete',()=>`Zum Vergleich: ohne Ventile, ${m1(DL)} Rohr, mit Loch.`]];
+const STEPS=[['Lippen','Die Lippen zerhacken den Luftstrom.'],['Mundstück','Rand für die Lippen, Kessel und enge Bohrung.'],['Rohr',()=>`Rund ${m1(TL)} Rohr, aufgewickelt, mit Stimmzug. Noch ohne Becher.`],['Schallbecher','Der Becher macht aus den Resonanzen eine Obertonreihe.'],['Ventile',()=>`Drei Umwege: ${[2,1,3].map(v=>cm(VX(v)*TL)).join(', ')}.`],['Züge','Ein Trigger verlängert einen Zug während des Spiels.'],['Naturtrompete',()=>`Zum Vergleich: ohne Ventile, ${m1(DL)} Rohr, mit Loch.`]];
 const tube=(d,s,w=11)=>`<path class=hl d="${d}" style="stroke-width:${w+8}"/><path class=tp d="${d}" style="stroke-width:${w}"/><path class=tq d="${d}" style="stroke-width:${Math.max(2,w/4)}"/>`;
 const part=(s,body)=>`<g class="pa${TR.step===s?' nw':''}" data-s=${s}${TR.step<s?' hidden':''}>${body}</g>`;
 const flare=x0=>`M${x0} 244.5 C${x0+120} 244 ${x0+200} 230 ${x0+240} 178 L${x0+240} 322 C${x0+200} 270 ${x0+120} 256 ${x0+56} 255.5 L${x0} 255.5Z`;
@@ -869,10 +871,10 @@ function bauSvg(){
   const vl=S>=5?`M620 150 L${BX[3]+15} 150 M${BX[3]-15} 150 L${BX[2]+15} 150 M${BX[2]-15} 150 L${BX[1]+15} 150 M${BX[1]-15} 150 L250 150`:'M620 150 L250 150';
   g+=part(3,tube('M92 60 L620 60 C668 60 668 150 620 150')+tube(vl)+tube('M250 150 C196 150 196 250 250 250')+tube(S>=4?'M250 250 L560 250':'M250 250 L800 250')+lab(400,30,`Rohr, zusammen ${m1(TL)}`)+(S===3?lab(800,290,'offenes Ende','end'):'')+lab(670,108,'Stimmzug','start'));
   g+=part(4,`<path class=hl d="${flare(560)}" style="stroke-width:8"/><path class=fl d="${flare(560)}"/><ellipse class=rim cx=800 cy=250 rx=7 ry=72 />${lab(690,168,'Schallbecher')}`);
-  /* Ventile mit Zügen; gedrückte Knöpfe sitzen tiefer */
-  g+=part(5,[1,2,3].map(v=>{const x=BX[v],D=dep(v),on=TR.vs.has(v),by=on?84:74;
-    return tube(`M${x-10} 185 L${x-10} ${185+D} A10 10 0 0 0 ${x+10} ${185+D} L${x+10} 185`,0,7)+`<rect class=cas x=${x-15} y=100 width=30 height=85 rx=5 /><line class=stem x1=${x} x2=${x} y1=100 y2=${by} /><circle class="btn${on?' on':''}" cx=${x} cy=${by} r=12 /><text class=bn x=${x} y=${by+6} text-anchor=middle>${v}</text>`}).join('')+(S===5?lab(410,320,'Ventilzüge'):''));
-  g+=part(6,`<circle class=ring cx=${BX[3]} cy=${185+dep(3)+20} r=8 /><path class=ring d="M${BX[1]-24} ${185+BD(1)-14} q-10 10 0 20"/>${lab(BX[3]+24,185+dep(3)+26,'Ring','start')}${lab(BX[1]-34,185+BD(1)+2,'Daumensattel','end')}`);
+  /* Drehventile (deutsche Trompete): Rotor im Gehäuse, Drücker darüber, Zug darunter; gedrückt ist der Rotor um 90° gedreht */
+  g+=part(5,[1,2,3].map(v=>{const x=BX[v],D=dep(v),on=TR.vs.has(v),ky=on?96:84,a=on?90:0;
+    return tube(`M${x-10} 165 L${x-10} ${185+D} A10 10 0 0 0 ${x+10} ${185+D} L${x+10} 165`,0,7)+`<circle class=cas cx=${x} cy=150 r=19 /><g transform="rotate(${a} ${x} 150)"><path class=rot d="M${x+15} 150 A15 15 0 0 0 ${x} 135 M${x-15} 150 A15 15 0 0 0 ${x} 165" /></g><line class=stem x1=${x} x2=${x} y1=131 y2=${ky+8} /><rect class="btn${on?' on':''}" x=${x-15} y=${ky-12} width=30 height=20 rx=6 /><text class=bn x=${x} y=${ky+4} text-anchor=middle>${v}</text>`}).join('')+(S===5?lab(410,320,'Drehventile mit Zügen')+lab(500,96,'Drücker','start'):''));
+  g+=part(6,`<path class=ring d="M${BX[3]+10} ${185+dep(3)} L${BX[3]+44} ${185+dep(3)+16} L${BX[3]+44} ${185+dep(3)-30}" /><rect class=btn x=${BX[3]+34} y=${185+dep(3)-44} width=20 height=14 rx=4 />${lab(BX[3]+60,185+dep(3)-30,'Trigger am 3. Zug','start')}`);
   /* Luftweg */
   let a='M4 60 L'+(S>=3?'620 60 C668 60 668 150 620 150':'92 60');
   if(S>=3){for(const v of[3,2,1]){const x=BX[v];if(S>=5&&TR.vs.has(v)){const D=dep(v);a+=` L${x+10} 150 L${x+10} ${185+D} A10 10 0 0 1 ${x-10} ${185+D} L${x-10} 150`}}a+=' L250 150 C196 150 196 250 250 250 L800 250'}
@@ -941,12 +943,19 @@ const mpSvg=`<svg class=mpf viewBox="0 0 560 200" role=img aria-label="Mundstüc
 <ellipse class=lip cx=34 cy=86 rx=16 ry=13 /><ellipse class=lip cx=34 cy=114 rx=16 ry=13 />
 <path class=air d="M60 100 L520 100" marker-end="url(#mah)"/><defs><marker id=mah viewBox="0 0 8 8" refX=6 refY=4 markerWidth=7 markerHeight=7 orient=auto><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker></defs>
 <g class=ml><text x=58 y=18 text-anchor=middle>Rand</text><text x=132 y=60 text-anchor=middle>Kessel</text><text x=222 y=76 text-anchor=middle>Bohrung</text><text x=400 y=70 text-anchor=middle>Schaft, weitet sich</text><text x=20 y=196>Lippen</text></g></svg>`;
-/* Ventil im Schnitt: links nicht gedrückt, rechts gedrückt */
-const vlvSvg=()=>{const pn=(x0,on)=>{const py=on?62:30,cx=x0+130,air=on?`M${x0+270} 70 L${cx+15} 70 L${cx+15} 222 A15 15 0 0 1 ${cx-15} 222 L${cx-15} 70 L${x0+4} 70`:`M${x0+270} 70 L${x0+4} 70`;
-  return`<path class=tp d="M${x0+270} 70 L${cx+30} 70 M${cx-30} 70 L${x0+4} 70" style="stroke-width:16"/><path class=tp d="M${cx-15} 178 L${cx-15} 222 A15 15 0 0 0 ${cx+15} 222 L${cx+15} 178" style="stroke-width:12"/>
-  <rect class=cas x=${cx-30} y=22 width=60 height=156 rx=6 /><rect class=pis x=${cx-24} y=${py} width=48 height=92 rx=4 /><line class=stem x1=${cx} x2=${cx} y1=${py} y2=${py-20} /><circle class="btn${on?' on':''}" cx=${cx} cy=${py-30} r=13 />
-  <path class=air d="${air}" marker-end="url(#vah)"/><text class=ml x=${cx} y=276 text-anchor=middle>${on?'gedrückt: Umweg durch den Zug':'oben: gerader Weg'}</text>`};
-  return`<svg class=vlf viewBox="0 0 560 310" role=img aria-label="Ventil im Schnitt, oben und gedrückt"><defs><marker id=vah viewBox="0 0 8 8" refX=6 refY=4 markerWidth=7 markerHeight=7 orient=auto><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker></defs><g transform="translate(0 26)">${pn(0,false)}${pn(285,true)}</g></svg>`};
+/* Drehventil im Schnitt: vier Anschlüsse, Rotor mit zwei Viertelkreis-Kanälen. Offen verbindet er Eingang (rechts) und Ausgang (oben),
+   um 90° gedreht schickt er die Luft durch den Zug (links und unten). */
+const vlvSvg=()=>{const pn=(x0,on)=>{const cx=x0+150,cy=120,r=44,q=(ax,ay,bx,by,sw)=>`M${ax} ${ay} A${r} ${r} 0 0 ${sw} ${bx} ${by}`;
+  const E=[cx+r,cy],N=[cx,cy-r],W=[cx-r,cy],S=[cx,cy+r];
+  const ch=on?[q(...E,...S,1),q(...W,...N,1)]:[q(...E,...N,0),q(...W,...S,0)];
+  const out=`M${cx} ${cy-52} L${cx} ${cy-78} Q${cx} ${cy-96} ${cx-18} ${cy-96} L${x0+6} ${cy-96}`,slide=`M${cx-52} ${cy} L${cx-84} ${cy} Q${cx-102} ${cy} ${cx-102} ${cy+18} L${cx-102} ${cy+80} Q${cx-102} ${cy+98} ${cx-84} ${cy+98} L${cx-18} ${cy+98} Q${cx} ${cy+98} ${cx} ${cy+80} L${cx} ${cy+52}`;
+  const air=on?`M${x0+278} ${cy} L${E[0]} ${E[1]} ${q(...E,...S,1).replace(/^M[^A]+/,'')} L${cx} ${cy+80} Q${cx} ${cy+98} ${cx-18} ${cy+98} L${cx-84} ${cy+98} Q${cx-102} ${cy+98} ${cx-102} ${cy+80} L${cx-102} ${cy+18} Q${cx-102} ${cy} ${cx-84} ${cy} L${W[0]} ${W[1]} ${q(...W,...N,1).replace(/^M[^A]+/,'')} L${cx} ${cy-78} Q${cx} ${cy-96} ${cx-18} ${cy-96} L${x0+6} ${cy-96}`
+    :`M${x0+278} ${cy} L${E[0]} ${E[1]} ${q(...E,...N,0).replace(/^M[^A]+/,'')} L${cx} ${cy-78} Q${cx} ${cy-96} ${cx-18} ${cy-96} L${x0+6} ${cy-96}`;
+  return`<path class=tp d="M${x0+278} ${cy} L${cx+52} ${cy} ${out}" style="stroke-width:16"/><path class=tp d="${slide}" style="stroke-width:12"/>
+  <circle class=cas cx=${cx} cy=${cy} r=56 /><circle class=pis cx=${cx} cy=${cy} r=${r+2} />${ch.map(d=>`<path class=chn d="${d}" />`).join('')}
+  ${on?`<path class=rarr d="M${cx+30} ${cy-58} A66 66 0 0 1 ${cx+60} ${cy-26}" marker-end="url(#rah2)" /><text class=ml x=${cx+66} y=${cy-56}>90°</text>`:''}
+  <path class=air d="${air}" marker-end="url(#vah)"/><text class=ml x=${cx-20} y=${cy+130} text-anchor=middle>${on?'gedrückt: Rotor gedreht, Umweg durch den Zug':'nicht gedrückt: Luft biegt direkt ab'}</text>`};
+  return`<svg class=vlf viewBox="0 0 580 290" role=img aria-label="Drehventil im Schnitt, nicht gedrückt und gedrückt"><defs><marker id=vah viewBox="0 0 8 8" refX=6 refY=4 markerWidth=7 markerHeight=7 orient=auto><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker><marker id=rah2 viewBox="0 0 8 8" refX=6 refY=4 markerWidth=7 markerHeight=7 orient=auto><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs><g transform="translate(-4 10)">${pn(0,false)}${pn(290,true)}</g></svg>`};
 /* Zug ausziehen: Griffe, die zu hoch sind; der 3. Zug verlängert das Rohr um das Doppelte des Zugwegs */
 const ZG=[[[1,3],4],[[1,3],3],[[1,2,3],3]];
 const zNote=()=>{const[vs,n]=ZG[TR.zg],ext=vs.reduce((a,v)=>a+VX(v),0)+2*TR.pull/100/TL,nom=Math.round(12*Math.log2(n))-vs.reduce((a,v)=>a+VS[v],0),c=1200*Math.log2(n/(1+ext));return{vs,n,f:TF0*n/(1+ext),d:c-100*nom,name:hName(48+nom)}};
@@ -994,8 +1003,8 @@ function trPage(){
   <div class="pts p7">${[2,3,4,5,6,7,8].map(nt).join('')}</div>
   <div class="fig res" id=res><svg role=img aria-label="Resonanzen eines geraden Rohrs und einer Trompete auf einer Frequenzachse, mit Pfeilen, welche Resonanz wohin wandert"></svg></div>
   <p class=note>Oben das gerade Rohr aus Schritt 3, unten die Trompete. Jede Resonanz rückt um ungefähr ${hz1(fc)} Hz nach oben (Pfeile): Aus 3, 5, 7 … × ${hz1(fc)} Hz werden 2, 3, 4 … × ${hz1(TF0)} Hz, fast genau eine Obertonreihe auf c. Die unterste Resonanz (schwache Linie 1) kommt nicht mit und wird nicht gespielt. Das c selbst klingt trotzdem, als <b>Pedalton</b> (gestrichelt): Es hat keine eigene Resonanz, aber seine Obertöne 2, 3, 4 … treffen die Resonanzen. Cent in den Feldern: Abstand zum gleichstufigen Ton; der 5. Naturton ist 14 Cent zu tief, der 7. sogar 31 Cent. Ohne Ventile gibt es nur diese Töne, darum bestehen Signale aus dem Durdreiklang (siehe <a href="#obertoene">Obertöne</a>).</p>`)}
-  ${st(5,'Die Ventile',`${vlvSvg()}
-  <p class=note>Ein Ventil schickt die Luft auf einen Umweg durch ein zusätzliches Rohrstück, den Ventilzug. Das Rohr wird länger, <b>alle</b> Resonanzen rutschen gemeinsam nach unten. Für s Halbtöne muss die Länge auf das 2<sup>s/12</sup>-fache wachsen.</p>
+  ${st(5,'Die Ventile: Drehventile',`${vlvSvg()}
+  <p class=note>Gezeigt ist die deutsche Trompete mit <b>Drehventilen</b>: Ein Drücker dreht über einen Hebel einen Rotor um 90°. Seine zwei Kanäle verbinden dann andere Anschlüsse, und die Luft nimmt einen Umweg durch ein zusätzliches Rohrstück, den Ventilzug. Das Rohr wird länger, <b>alle</b> Resonanzen rutschen gemeinsam nach unten. Für s Halbtöne muss die Länge auf das 2<sup>s/12</sup>-fache wachsen.</p>
   <div class=tw2 style="margin-top:10px"><div><div class=ctl><span>Ventile drücken</span><div class=vv>${[1,2,3].map(v=>`<button data-v3=${v} aria-pressed=false>${v}<small>−${VS[v]} HT</small></button>`).join('')}</div></div>
   <div class=ctl style="margin-top:14px"><span>Naturton</span><div class=seg>${[2,3,4,5,6,8].map(n=>`<button data-vn2=${n} aria-pressed=${n===TR.n}>${n}.</button>`).join('')}</div></div></div>
   <div class=ro id=vro></div></div>
@@ -1003,12 +1012,12 @@ function trPage(){
   <h3>Alle Griffe auf den Naturtönen 2 bis 8</h3>
   <p class=note>Jedes Feld ist der Fehler seiner Zeile (Ventile) plus der seiner Spalte (Naturton), in Cent zum gleichstufigen Ton. Ohne Zugkorrektur und ohne Lippen. Ein Feld spielt den Ton und stellt die Ventile in der Zeichnung.</p>
   <div class=tw>${vt}</div>${legend}
-  <p class=note>Erfunden wurden Ventile für Blechblasinstrumente um 1814/1818 von Heinrich Stölzel und Friedrich Blühmel; das Pumpventil heutiger Jazz- und Orchestertrompeten geht auf François Périnet (1838) zurück, deutsche Konzerttrompeten haben Drehventile.</p>`)}
+  <p class=note>Erfunden wurden Ventile für Blechblasinstrumente um 1814/1818 von Heinrich Stölzel und Friedrich Blühmel; die deutsche Trompete hat Drehventile. Die Trompete mit Pumpventilen (Périnet-Ventile, nach François Périnet, 1838) ist die französische und amerikanische Bauart; physikalisch wirken beide gleich, beide verlängern das Rohr um denselben Zug.</p>`)}
   ${st(6,'Züge zum Nachstimmen',`<div class=tw2><div><div class=ctl><span>Griff</span><div class=seg>${ZG.map(([vs,n],i)=>`<button data-zg=${i}>${vs.join('+')} · ${vNote(n,vs).name}</button>`).join('')}</div></div>
   <div class=ctl style="margin-top:14px"><label for=zug>3. Zug ausziehen</label><input type=range id=zug min=0 max=30 step=1 value=0 style="width:100%;accent-color:var(--blue)"></div>
   <div class=row style="margin-top:10px"><button class=stop id=zplay>${playSvg} anhören</button></div></div><div class=ro id=zro></div></div>
   <p class=note>Ziehen Sie den 3. Zug heraus, bis die Abweichung bei null ist. Ein Zug ist ein U: Wer ihn um 1 cm auszieht, verlängert das Rohr um 2 cm. In der Zeichnung ist der Zugweg überzeichnet.</p>
-  <div class=prose><p>Viele Töne lassen sich auf zwei benachbarten Naturtönen greifen, dann nimmt man den saubereren Griff. Für die tiefsten Töne gibt es keine Wahl. Deshalb haben Trompeten am 1. und 3. Ventilzug <b>Daumensattel</b> und <b>Fingerring</b>: Der Spieler zieht den Zug während des Spiels heraus. Die zu tiefen Töne des 5. Naturtons hebt er mit den Lippen an. Tuben und Euphonien lösen das oft mit Kompensationsventilen, die bei Kombinationen ein weiteres Rohrstück zuschalten.</p></div>
+  <div class=prose><p>Viele Töne lassen sich auf zwei benachbarten Naturtönen greifen, dann nimmt man den saubereren Griff. Für die tiefsten Töne gibt es keine Wahl. Deshalb lässt sich ein Ventilzug während des Spiels verlängern. Bei der deutschen Trompete geschieht das über einen <b>Trigger</b>, einen Hebel, den der Spieler mit dem Finger betätigt; an welchem Zug er sitzt, hängt vom Modell ab, in der Zeichnung am 3. Zug. Die zu tiefen Töne des 5. Naturtons hebt er mit den Lippen an. Tuben und Euphonien lösen das oft mit Kompensationsventilen, die bei Kombinationen ein weiteres Rohrstück zuschalten.</p></div>
   <h3>Welche Töne unsauber sind</h3>
   <p class=note>Mit dem besten Griff aus der Tabelle bleiben diese Töne 10 Cent oder mehr daneben. Ein Feld in der Spalte Abweichung spielt den Ton. Auf der B-Trompete sind es dieselben Griffe und notierten Töne, einen Ganzton tiefer klingend.</p>
   <div class=tw><table class=bt><thead><tr><th>Ton</th><th>bester Griff</th><th>Abweichung</th><th>warum</th><th>Abhilfe</th></tr></thead><tbody>${vBad()}</tbody></table></div>`)}
