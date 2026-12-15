@@ -2,6 +2,19 @@
 
 ## 1.3.0
 
+- neue Seite „Stück“: eigene Partituren aus MuseScore (.mscz, .mscx) oder
+  MusicXML (.musicxml, .mxl, .xml) in jeder Stimmung anhören, nur im Browser
+  gelesen
+  - Schreibweise bleibt erhalten (Gis und As sind verschiedene Töne), damit
+    mitteltönig mit geteilten Obertasten richtig klingt
+  - Stimmung während des Spiels wechseln; Orgel- oder Klavierklang, Tempo,
+    Stimmton, einzelne Stimmen stummschalten
+  - Klavierrolle, jeder Ton gefärbt nach seiner Abweichung von gleichstufig,
+    Klick springt an die Stelle; darunter die gerade klingenden Töne und jede
+    Quinte und Terz mit ihrem Abstand zum reinen Intervall
+  - Haltebögen, Triolen, mehrere Stimmen und Tempoangaben werden gelesen;
+    Wiederholungen, Vorschläge und Dynamik nicht
+  - Beispiel ohne Datei: Kadenzen durch den Quintenzirkel
 - neue Seite „Trompete“: wie der Ton entsteht, physikalisch erklärt
   - Lippen als Ventil mit Animation eines Zyklus; Bernoulli-Effekt mit
     v = √(2Δp/ρ), und warum er die Tonhöhe nicht bestimmt
